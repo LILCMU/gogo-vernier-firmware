@@ -45,7 +45,26 @@ three `esp_matter_mem_*`), and `--orphan-handling` changed from `warn` to `error
 
 NimBLE-Arduino 2.6.0 is the same on both sides, but its host is configured from the libs' `sdkconfig.h`, and preprocessing `ble_gap.c` on both shows changed values (listed under "Host" in the knowledge file's BLE bench). `MYNEWT_VAL_BLE_EXT_ADV` stays 0 and both ELFs link only `ble_gap_disc` / `ble_gap_connect`. `bleInUse()` is a strong symbol in the new ELF, so Arduino 4.0.0's `initArduino()` does not release BLE memory.
 
+## Board bench (2026-12-04)
+
+Board B (GoGo 7, HID `D83BDA4475E8`, GoGo firmware major 4) as the host, its C3 flashed over the C3's own USB, the sensor GDX-ACC
+`0H4008J2`. One script for every image (`board-bench-2026-12-04/vernier-bench.py`): flash a factory image, wait 20 s, then the GoGo
+subscribes to the Vernier HID reports, presses Connect on slot 0, streams 60 s, and Forgets the slot. Outputs are next to it.
+
+| Image | Connect to connected | Values reports in 60 s | C3 log |
+|---|---|---|---|
+| develop (`55.03.38-1`), debug | 7.16 s | 60, gaps 0.80/1.05/1.09 s | MTU 247, no errors beyond the empty-NVS ones |
+| PR at `5872056`, debug | never | 0 | Load access fault at the first BLE init, reboots (`c3-panic-pr6-before-fix.txt`) |
+| PR with `6835ef3`, debug | 7.02 s | 61, gaps 0.79/1.05/1.08 s | same lines as develop |
+| PR with `6835ef3`, debug, USB console not opened | 6.98 s | 60 | (not read) |
+| PR with `6835ef3`, release | 7.12 s | 60 | (logs off) |
+
+The panic: `setup()` closed `stdout`/`stderr` with `fclose`, and NimBLE's host `printf` then took the closed FILE's deleted lock
+(`_vfprintf_r` → `__retarget_lock_acquire_recursive` → `xQueueSemaphoreTake`). `6835ef3` sends both to `/dev/null` with `freopen`
+instead. The GoGo parsed every frame on the fixed images, so nothing printed through stdio reached the UART0 wire.
+
 ## Untested
 
-Everything that needs a board: BLE connect, MTU exchange, sample rate, link-loss report, the background reconnect, the HWCDC debug
-log with a monitor attached and detached, and heap and host-task stack headroom. The list is in `d2pio-debug-findings.md`.
+- Link loss and the background reconnect: the sensor runs on battery, so switching it off needs someone at the bench.
+- NimBLE host-task stack headroom: the firmware does not log it.
+- The debug log with a monitor attached but not reading.

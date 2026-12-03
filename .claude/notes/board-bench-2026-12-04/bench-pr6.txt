@@ -1,0 +1,13 @@
+[pr6-4.0.0] flash (0, ['', 'Hard resetting via RTS pin...'])
+[pr6-4.0.0] slot 0: {'connected': 0, 'state': 0, 'battery': 255, 'rssi': 0, 'period': 3, 'fields': 0, 'name': ''}
+[pr6-4.0.0] connect -> connected: never s
+[pr6-4.0.0] values reports: 0
+[pr6-4.0.0] C3 log: 239 lines; notable:
+     0.21 E (144) esp_core_dump_flash: Core dump data check failed:
+     0.42 [0;31mE (541) ARDUINO: nvs_get_str len fail: deviceName0 NOT_FOUND[0m
+     0.42 [0;31mE (542) ARDUINO: nvs_get_str len fail: deviceName1 NOT_FOUND[0m
+     0.42 [0;31mE (542) ARDUINO: nvs_get_str len fail: deviceName2 NOT_FOUND[0m
+    20.52 ============ After Setup End =============Guru Meditation Error: Core  0 panic'ed (Load access fault). Exception was unhandled.
+    20.94 [0;31mE (533) ARDUINO: nvs_get_str len fail: deviceName0 NOT_FOUND[0m
+    20.94 [0;31mE (533) ARDUINO: nvs_get_str len fail: deviceName1 NOT_FOUND[0m
+    20.94 [0;31mE (533) ARDUINO: nvs_get_str len fail: deviceName2 NOT_FOUND[0m
