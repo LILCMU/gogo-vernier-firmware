@@ -6,6 +6,13 @@
 #include <stdarg.h>
 #include <stdio.h>
 
+#include <sdkconfig.h>
+
+// freopen("/dev/null") below needs the VFS /dev/null device.
+#if !CONFIG_VFS_INITIALIZE_DEV_NULL
+#error "stdout/stderr are silenced through /dev/null: enable CONFIG_VFS_INITIALIZE_DEV_NULL"
+#endif
+
 #include "control-loop.h"
 #include "debug-flags.h"
 #include "main.h"
@@ -17,7 +24,7 @@
 
 namespace {
 // Custom vprintf for esp_log → routes via Serial.write() directly,
-// bypassing stdio entirely. Lets us close stdout/stderr (to silence
+// bypassing stdio entirely. Lets us point stdout/stderr at /dev/null (to silence
 // rogue printfs that bleed onto UART0/gogoSerial) while keeping
 // log_*() output visible on USB-CDC. Buffer is per-call stack; safe
 // for concurrent log calls from different tasks because each task
@@ -302,17 +309,23 @@ void setup()
 
     // Override esp_log's vprintf with our Serial-direct hook AFTER
     // setDebugOutput so we beat arduino-esp32's HWCDC handler. Then
-    // close stdout/stderr to silence raw printf / puts / fwrite from
-    // the underlying ESP-IDF (BT controller, NimBLE host, vendored
-    // libs) — those go through stdio whose default fd is UART0,
+    // point stdout/stderr at /dev/null to silence raw printf / puts /
+    // fwrite from the underlying ESP-IDF (BT controller, NimBLE host,
+    // vendored libs) — those go through stdio whose default fd is UART0,
     // which is the same hardware peripheral we own as gogoSerial for
     // the host-MCU protocol wire. Bleed of NimBLE init log strings
     // onto our wire was the observed corruption that made the host
     // parser see length-prefix garbage. Our hook keeps log_*() calls
     // visible on USB-CDC because it bypasses stdio entirely.
+    //
+    // freopen, not fclose: fclose deletes the FILE's recursive lock but
+    // leaves stdout/stderr pointing at it, so the next printf (NimBLE
+    // logs at INFO from the first BLE init) takes a deleted mutex and
+    // faults on IDF 6.1 / Arduino 4.0.0 (xTaskRemoveFromEventList,
+    // MTVAL 0x17). freopen keeps the FILE and its lock.
     esp_log_set_vprintf(serial_log_vprintf);
-    fclose(stdout);
-    fclose(stderr);
+    freopen("/dev/null", "w", stdout);
+    freopen("/dev/null", "w", stderr);
 
     // gogoSerial = HardwareSerial(0) → real UART0 to the host MCU. Baud
     // here IS honoured. Keep at HOST_SERIAL_BAUD — the host firmware

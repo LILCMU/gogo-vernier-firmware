@@ -15,7 +15,7 @@ saga. All of the architectural work referenced in the original
   FreeRTOS queue → `waitForSample`).
 - Per-instance `UartAdapter` send mutex closes the shared-`_doc`
   race.
-- `fclose(stdout)` + `esp_log_set_vprintf(serial_log_vprintf)`
+- `freopen("/dev/null")` of stdout/stderr + `esp_log_set_vprintf(serial_log_vprintf)`
   silence ESP-IDF / NimBLE-host stdio bleed onto UART0.
 - Slot pool (3-slot `slots[]` array, first-free allocation,
   per-slot NVS `deviceName{0..N}` persistence).
@@ -277,6 +277,29 @@ BLE bench for a platform bump (what the 3.3.8 → 4.0.0 move changes):
   Check the debug log with a monitor attached, detached, and attached but not
   reading: a `Serial.write` from the log hook can wait up to 20 × 100 ms.
 
+### Closed stdout/stderr crash on IDF 6.1 (found on the bench)
+
+The first host command after boot (first BLE init) panicked with `Load
+access fault`, MTVAL 0x17: `xTaskRemoveFromEventList` <-
+`xQueueSemaphoreTake` <- `__retarget_lock_acquire_recursive` <-
+`_vfprintf_r`. Cause: `fclose(stdout)` runs `__retarget_lock_close_recursive`
+on the FILE's lock (esp_libc `locks.c` `_lock_close`: `vSemaphoreDelete`)
+but `stdout`/`stderr` and every task's reent keep pointing at the FILE, so
+a later `printf` (NimBLE host logs at `CONFIG_BT_NIMBLE_LOG_LEVEL=1`, INFO,
+in the C3 libs) takes the deleted mutex. The sources of IDF 5.3 and 6.1
+close the lock the same way and both open the std files with `fopen`
+at startup, so the mechanism is not new in 6.1; what changed is only that the
+use-after-free no longer lands on intact memory (inferred, not bisected).
+The 55.03.38-1 image ran the same `fclose` without a fault.
+
+Fix: `freopen("/dev/null", ...)`. `/dev/null` is registered at startup in this build
+(`CONFIG_VFS_INITIALIZE_DEV_NULL=y` in the C3 libs sdkconfig, `vfs_null_*` and
+`esp_sys_init_fn_init_vfs_nullfs` in the ELF), and `main.cpp` refuses to build
+without that option. freopen keeps the FILE object and its lock on success; the
+`libc.a` freopen also calls the lock close, on its open-failure path.
+Bench: first BLE init with the debug image, with INFO host logs on, and a
+sensor connect; nothing from stdio may appear on UART0.
+
 ### h2zero/NimBLE-Arduino on arduino-esp32 3.3.x / 4.x
 
 h2zero compiles its own copy of the NimBLE host into the image
@@ -345,11 +368,13 @@ Two log paths confirmed:
 2. raw `printf` / `puts` / `fwrite` from IDF / NimBLE-host →
    stdio → UART0 ✗
 
-Fix: `fclose(stdout); fclose(stderr);` early in `setup()` to kill
-path 2. `esp_log_set_vprintf(serial_log_vprintf)` installed
-explicitly to guarantee path 1 keeps writing via `Serial.write()`
-directly (bypassing stdio entirely) so closing stdout doesn't
-break visible logs.
+Fix: `freopen("/dev/null", "w", stdout)` and the same for stderr, early
+in `setup()`, to kill path 2. `esp_log_set_vprintf(serial_log_vprintf)`
+installed explicitly to guarantee path 1 keeps writing via
+`Serial.write()` directly (bypassing stdio entirely) so silencing stdout
+doesn't break visible logs. The first version called `fclose(stdout);
+fclose(stderr);`; that crashes on Arduino 4.0.0 / IDF 6.1.1, see
+"Build / platform" below.
 
 ### Layer 3 — host-side wire-noise handling
 
