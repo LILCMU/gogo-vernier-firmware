@@ -17,7 +17,7 @@ saga. All of the architectural work referenced in the original
   race.
 - `freopen("/dev/null")` of stdout/stderr +
   `esp_log_set_vprintf(serial_log_vprintf)`
-  silence ESP-IDF / NimBLE-host stdio bleed onto UART0.
+  silence ESP-IDF / NimBLE-Arduino stdio bleed onto UART0.
 - Slot pool (3-slot `slots[]` array, first-free allocation,
   per-slot NVS `deviceName{0..N}` persistence).
 - Per-frame `dev` byte on every per-slot wire frame; T_DEV_LIST
@@ -361,16 +361,16 @@ Arduino 2.5.0", "(3624) ARDUINO:", etc.) — vernier's own debug log
 output appearing on the protocol wire.
 
 Cause: `ARDUINO_USB_CDC_ON_BOOT=1` + `Serial.setDebugOutput(true)`
-only redirects `esp_log` (path 1). It does NOT touch stdio. The
-bundled IDF NimBLE host stack (separate from h2zero's Arduino
-wrapper) uses `MODLOG_DFLT` which expands to raw `printf`. `printf`
-writes to `stdout` whose default fd is UART0 = same hardware as
-our `gogoSerial`.
+only redirects `esp_log` (path 1). It does NOT touch stdio.
+NimBLE-Arduino's C++ `NIMBLE_LOGx` macros expand to `console_printf`,
+a raw `printf` (the host's own `MODLOG` goes through `esp_log`), and
+some IDF code calls `printf`/`puts` directly. `printf` writes to
+`stdout` whose default fd is UART0 = same hardware as our `gogoSerial`.
 
 Two log paths confirmed:
 1. arduino-esp32 `log_*()` with `USE_ESP_IDF_LOG` → `esp_log` →
    `setDebugOutput`-installed vprintf → USB-CDC ✓
-2. raw `printf` / `puts` / `fwrite` from IDF / NimBLE-host →
+2. raw `printf` / `puts` / `fwrite` from IDF / NimBLE-Arduino →
    stdio → UART0 ✗
 
 Fix: `freopen("/dev/null", "w", stdout)` and the same for stderr, early

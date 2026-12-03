@@ -2,7 +2,7 @@
 
 Moves the build from pioarduino `55.03.38-1` to PlatformIO's `espressif32 @ 9.0.0`, from v2.3.0 plus the reconnect fixes. The knowledge side is in `.claude/knowledges/d2pio-debug-findings.md` ("Build / platform").
 
-This is the platform bump the old pin comment asked to be re-benched with a real sensor: Arduino-ESP32 3.3.8 → 4.0.0, ESP-IDF 5.5.4 → 6.1.1, and a new set of BT controller blobs. It has not run on a board; see "Untested".
+This is the platform bump the old pin comment asked to be re-benched with a real sensor: Arduino-ESP32 3.3.8 → 4.0.0, ESP-IDF 5.5.4 → 6.1.1, and a new set of BT controller blobs. The bench is under "Board bench (2026-12-04)"; what it did not cover is under "Untested".
 
 ## Decisions (2026-12-03)
 
@@ -59,9 +59,10 @@ subscribes to the Vernier HID reports, presses Connect on slot 0, streams 60 s, 
 | PR with `6835ef3`, debug, USB console not opened | 6.98 s | 60 | (not read) |
 | PR with `6835ef3`, release | 7.12 s | 60 | (logs off) |
 
-The panic: `setup()` closed `stdout`/`stderr` with `fclose`, and NimBLE's host `printf` then took the closed FILE's deleted lock
-(`_vfprintf_r` → `__retarget_lock_acquire_recursive` → `xQueueSemaphoreTake`). `6835ef3` sends both to `/dev/null` with `freopen`
-instead. The GoGo parsed every frame on the fixed images, so nothing printed through stdio reached the UART0 wire.
+The panic: `setup()` closed `stdout`/`stderr` with `fclose`, and NimBLE-Arduino's `NIMBLE_LOGx` (`console_printf`, debug env) then
+took the closed FILE's deleted lock (`_vfprintf_r` → `__retarget_lock_acquire_recursive` → `xQueueSemaphoreTake`). `6835ef3`
+sends both to `/dev/null` with `freopen` instead. On every fixed image the GoGo received 60–61 values reports at develop's
+cadence; no frame loss showed.
 
 ## Untested
 
