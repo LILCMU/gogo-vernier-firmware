@@ -272,10 +272,10 @@ BLE bench for a platform bump (what the 3.3.8 → 4.0.0 move changes):
   script adds the `--wrap` flags). `initArduino()` releases BLE memory unless
   `bleInUse()` is true; NimBLE-Arduino 2.6.0 defines it as `true` (a strong
   `bleInUse` symbol is in the ELF), so BLE memory stays. A first BLE init after boot proves it.
-- Core: `HWCDC` (the C3's `Serial` here) was rewritten in 4.0.0, with host-open
-  detection from IN tokens and DTR. Check the debug log with a monitor attached,
-  detached, and attached but not reading: a `Serial.write` from the log hook can
-  wait up to 20 × 100 ms.
+- Core: `HWCDC` (the C3's `Serial` here) was rewritten in 4.0.0; on the C3 it
+  detects an open host from IN tokens only (the DTR event does not exist there).
+  Check the debug log with a monitor attached, detached, and attached but not
+  reading: a `Serial.write` from the log hook can wait up to 20 × 100 ms.
 
 ### h2zero/NimBLE-Arduino on arduino-esp32 3.3.x / 4.x
 

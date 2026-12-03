@@ -25,6 +25,7 @@ def esptool_call(cmd):
 def export_firmware_name(env):
     feature_string = ''
     debug_string = ''
+    # The platform's build script leaves empty '' entries in CPPDEFINES; ''[0] raises.
     for each_defined in env['CPPDEFINES']:
         if isinstance(each_defined, str):
             continue

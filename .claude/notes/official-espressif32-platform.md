@@ -12,9 +12,9 @@ This is the platform bump the old pin comment asked to be re-benched with a real
 | No board override | The platform's `esp32-c3-devkitm-1` JSON equals pioarduino `55.03.38`'s (4 MB, qio flash mode, 80 MHz, `ARDUINO_ESP32C3_DEV`) except an `arduino.ldscript` key that only names the default; `ARDUINO_USB_MODE=1` and `ARDUINO_USB_CDC_ON_BOOT=1` come from `build_flags` | A project `boards/` JSON |
 | Pin `h2zero/NimBLE-Arduino @ 2.6.0` in `lib_deps` | 2.6.0 (2026-11-27) is the first release whose notes say "Build with Arduino 4.x". The `55.03.38-1` baseline already resolved 2.6.0 from `^2.0.0`, so the BLE host sources are the same on both sides. `lib/GoGoVernier/library.json` still says `^2.0.0`, which a cached 2.5.x would satisfy and fail on | Raising `^2.0.0` in the submodule (needs a submodule commit); leaving the range alone |
 | `build_unflags = -DCORE_DEBUG_LEVEL=0 -Wall -Wextra` | The Arduino build script appends `CORE_DEBUG_LEVEL=0` after `build_flags` (the env's own `ARDUHAL_LOG_LEVEL_*` would be a redefinition, and the debug env would lose its level) and adds `-Wall -Wextra` as plain `CCFLAGS`. The compile line of `src/main.cpp` shows neither afterwards | Keeping them |
-| `lib_archive = no` | pioarduino forced it; archives drop objects only a static constructor reaches (the `bleInUse` constructor in NimBLE-Arduino is one) and change which inline copy the linker keeps | PlatformIO's default |
+| `lib_archive = no` | Matches what pioarduino forced, so the libraries link as objects as before | PlatformIO's default (archives) |
 | Drop `board_build.arduino.upstream_packages` | The platform reads no such key | Keeping it |
-| `combine-firmware.py` runs `tool-esptool/esptool` as a program, skips string entries of `CPPDEFINES`, and stops the build when `merge-bin` fails | `tool-esptool` is a native binary, not the importable `tool-esptoolpy`; the old script ignored a failed merge | Installing esptool into PlatformIO's Python |
+| `combine-firmware.py` runs `tool-esptool/esptool` as a program, keeps its `CPPDEFINES` loop skipping string entries, and stops the build when `merge-bin` fails | `tool-esptool` is a native binary, not the importable `tool-esptoolpy`; the platform's build script leaves two empty `''` entries in `CPPDEFINES` (checked on release and debug), and `''[0]` raises `IndexError`; the old script ignored a failed merge | Installing esptool into PlatformIO's Python; deriving the path from `$OBJCOPY` (the `join(get_package_dir("tool-esptool"), "esptool")` form is the one the GoGo Board 7 script uses) |
 | No change in `lib/GoGoVernier` | It built unchanged on Arduino 4.0.0 / IDF 6.1.1 with zero warnings. Its README still says the platform is "pioarduino fork pinned by the consuming vernier-firmware" and should be updated in the submodule's own repo | A submodule branch for a README line |
 
 ## Evidence
@@ -30,16 +30,18 @@ Baseline: `55.03.38-1` built in an isolated core (`PLATFORMIO_CORE_DIR`), same c
 `pio check -e check_medium_or_high_defects`: 5 high on both (cppcheck cannot expand `ARDUINOJSON_BEGIN_PUBLIC_NAMESPACE` in
 ArduinoJson's `preprocessor.hpp`, in `.pio/libdeps`). `pio check -e release --skip-packages --severity=low`: no defects on both.
 
-Images: the app descriptor reads Arduino `3.3.8` / IDF `v5.5.4` before and `4.0.0` / `v6.1.1-dirty` after. Partition table
-byte-identical; the bootloader differs (IDF); image header is DIO, 80 MHz, 4 MB on both; `release` app 643504 → 658976 B,
-factory 709040 → 724512 B.
+Images: the app descriptor holds the IDF version (`v5.5.4` before, `v6.1.1-dirty` after) and the lib-builder commit as its version
+field (`14a0af9` before, `1088015` after); the Arduino version string sits elsewhere in the image (`3.3.8` before, `4.0.0` after).
+Partition table byte-identical; the bootloader differs (IDF); image header is DIO, 80 MHz, 4 MB on both; `release` app 643504 →
+658976 B, factory 709040 → 724512 B.
 
 Compile line of `src/main.cpp` (release and debug): the same except new defines from the platform and IDF 6 (`ARDUINO_RUNNING_CORE=1`,
 `ARDUINO_EVENT_RUNNING_CORE=1`, `ARDUINO_USB_{MSC,DFU}_ON_BOOT=0`, `MBEDTLS_MAJOR_VERSION=4`, `ESP_PSA_ITS_AVAILABLE`, cJSON limits,
-`IDF_VER`, `ESP_MDNS_VERSION_NUMBER`), `-std=gnu++26` replacing `-std=gnu++2b` (the `-std=gnu++2a` after it wins in both, so the
-firmware has always built as C++20 whatever `-std=gnu++17` in `platformio.ini` says), `-mtune=esp-base`, and a few `-Wno-*`.
-Link line: adds the three `--wrap` flags (`esp_panic_handler`, `esp_bt_mem_release`, `esp_bt_controller_mem_release`) and
-`--orphan-handling=error`.
+`IDF_VER`, `ESP_MDNS_VERSION_NUMBER`), removed defines (`MD5_ENABLED=1`, `SERIAL_FLASHER_BOOT_HOLD_TIME_MS`,
+`SERIAL_FLASHER_RESET_HOLD_TIME_MS`, `TF_LITE_STATIC_MEMORY`), `-std=gnu++26` replacing `-std=gnu++2b` (the `-std=gnu++2a` after it
+wins in both, so the firmware has always built as C++20 whatever `-std=gnu++17` in `platformio.ini` says), `-mtune=esp-base`, and a
+few `-Wno-*`. Link line: six new `--wrap` flags (`esp_panic_handler`, `esp_bt_mem_release`, `esp_bt_controller_mem_release`, and
+three `esp_matter_mem_*`), and `--orphan-handling` changed from `warn` to `error`.
 
 NimBLE-Arduino 2.6.0 is the same on both sides, but its host is configured from the libs' `sdkconfig.h`, and preprocessing `ble_gap.c` on both shows changed values (listed under "Host" in the knowledge file's BLE bench). `MYNEWT_VAL_BLE_EXT_ADV` stays 0 and both ELFs link only `ble_gap_disc` / `ble_gap_connect`. `bleInUse()` is a strong symbol in the new ELF, so Arduino 4.0.0's `initArduino()` does not release BLE memory.
 
