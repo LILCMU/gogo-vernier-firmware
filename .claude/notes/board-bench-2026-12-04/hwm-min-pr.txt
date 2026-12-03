@@ -1,5 +1,6 @@
 BleWorker 3728
 IDLE 2032
+Tmr Svc 3816
 UartTask 4820
 VernierTask 6172
 btController 3088
