@@ -228,8 +228,8 @@ that interleaving doesn't matter.
 
 ### Pin to a tested platform release
 
-`pioarduino/platform-espressif32` ships precompiled BT controller libs
-(`libbtdm_app.a`, `libbtbb.a`) bundled with each release. Library API
+The platform's esp32c3 libs package ships precompiled BT controller libs
+(`libbtdm_app.a`, `libbtbb.a`, `libphy.a`) bundled with each release. Library API
 revisions can break the host-side stack between minor releases (saw
 this with arduino-esp32-libs 5.5.0 → 5.5.4 — `r_lld_env_init`
 NULL-fn-ptr crash inside `esp_bt_controller_init`).
@@ -240,7 +240,7 @@ to `h2zero/NimBLE-Arduino`. The lesson: when a "stable" release
 suddenly breaks BLE init, suspect a libs version drift before
 suspecting your own code.
 
-Current pin (v2.2.0 onward): `55.03.38-1` (Arduino 3.3.8, IDF 5.5.4).
+pioarduino pin (v2.2.0 to v2.3.0): `55.03.38-1` (Arduino 3.3.8, IDF 5.5.4).
 v2.0.0 to v2.1.0 were built against the floating `stable` URL; the
 v2.1.0 image's app descriptor reads Arduino 3.3.8 / IDF v5.5.4, and
 `55.03.38-1` was `stable` on its build date (2026-05-23), so v2.2.0
@@ -248,16 +248,62 @@ pins that release to keep the toolchain (and BT blobs) identical.
 By 2026-10 `stable` had moved to `55.03.312-1` (Arduino 3.3.12,
 IDF 5.5.5), which no shipped image was benched on.
 
-### h2zero/NimBLE-Arduino on arduino-esp32 3.3.x
+Current pin (2026-12-03): PlatformIO's official `espressif32 @ 9.0.0`
+(Arduino 4.0.0, IDF v6.1.1; the app descriptor reads `v6.1.1-dirty` / `4.0.0`).
+The three BT blobs of the C3 libs package differ from `55.03.38-1`'s
+(`libbtdm_app.a` 1363230 → 1388286 B, `libbtbb.a` 11746 → 12536 B,
+`libphy.a` 208024 → 209150 B). The image was built and size-checked only: no
+sensor has been benched on it, so a release built on this pin still needs the
+BLE bench below. Decisions and the build evidence are in
+`.claude/notes/official-espressif32-platform.md`.
 
-h2zero compiles against the bundled NimBLE host (no vendored stack on
-this platform) — same blob version as the BT controller, no
-version-skew failure mode. That's why we picked it over the
-arduino-esp32 bundled `BLE` library: the bundled BLE auto-MTU bug
-(unconditional `ble_gattc_exchange_mtu` after connect, with no
-EALREADY tolerance) was the GDX-LC connect-failure root cause, and
+BLE bench for a platform bump (what the 3.3.8 → 4.0.0 move changes):
+- Controller: new `libbtdm_app` / `libbtbb` / `libphy`; sdkconfig adds
+  `BT_CTRL_BLE_MIN_CONN_INTERVAL_ENABLE` and `BT_BLE_HOST_ALLOW_SUB_SPEC_MIN_CONN_INT`
+  (intervals below 7.5 ms become allowed; GoGoVernier asks for exactly 7.5 ms).
+  Connect, MTU exchange to 247, push-mode sample rate, link-loss report within
+  the 2 s supervision cap, the background reconnect backoff.
+- Host: NimBLE-Arduino's own NimBLE sources are compiled into the image; only
+  their `CONFIG_BT_NIMBLE_*` values come from the libs' sdkconfig. Between the
+  two platforms `MSYS_1` goes 12 × 256 B → 30 × 512 B (about 12 KB more heap),
+  the NimBLE host task stack 5120 → 4096 B (`NIMBLE_HS_STACK_SIZE`; the notify
+  callback and the debug log run on it), L2CAP COC 0 → 1, `VS_SUPPORT` y → n.
+  `MYNEWT_VAL_BLE_EXT_ADV` stays 0, so scan and connect still use the legacy
+  `ble_gap_disc` / `ble_gap_connect`. Watch the host task's stack high-water mark in
+  the debug env and the free heap after two sensors connect.
+- Core: the 4.0.0 `esp32-hal-bt.c` tracks BT memory release and wraps
+  `esp_bt_mem_release` / `esp_bt_controller_mem_release` (the platform's build
+  script adds the `--wrap` flags). `initArduino()` releases BLE memory unless
+  `bleInUse()` is true; NimBLE-Arduino 2.6.0 defines it as `true` (verified: strong
+  `bleInUse` in the ELF), so BLE memory stays. A first BLE init after boot proves it.
+- Core: `HWCDC` (the C3's `Serial` here) was rewritten in 4.0.0, with host-open
+  detection from IN tokens and DTR. Check the debug log with a monitor attached,
+  detached, and attached but not reading: a `Serial.write` from the log hook can
+  wait up to 20 × 100 ms.
+- The platform's build script defines `ARDUINO_RUNNING_CORE=1` and
+  `ARDUINO_EVENT_RUNNING_CORE=1` on this single-core chip; the core's
+  `xTaskCreateUniversal` ignores the core id on unicore, and the firmware's own
+  tasks use `xTaskCreate`.
+
+### h2zero/NimBLE-Arduino on arduino-esp32 3.3.x / 4.x
+
+h2zero compiles its own copy of the NimBLE host into the image (the objects
+are `lib*/NimBLE-Arduino/nimble/nimble/host/src/*.c.o`, checked on both
+platforms), and takes the `CONFIG_BT_NIMBLE_*` values from the core's
+`sdkconfig.h`. Only the controller and the VHCI glue come from the core's libs.
+That is why we picked it over the arduino-esp32 bundled `BLE` library: the
+bundled BLE auto-MTU bug (unconditional `ble_gattc_exchange_mtu` after connect,
+with no EALREADY tolerance) was the GDX-LC connect-failure root cause, and
 h2zero exposes `exchangeMTU` as an opt-in flag that handles EALREADY
 gracefully.
+
+Arduino 4.x needs NimBLE-Arduino 2.6.0 (its release notes: "Build with Arduino
+4.x"; `CONFIG_BT_NIMBLE_EXT_ADV` became `MYNEWT_VAL_BLE_EXT_ADV`). The
+`55.03.38-1` baseline already resolved 2.6.0 from `^2.0.0`, so the library is the
+same on both sides; `platformio.ini` pins it so a cached older copy cannot
+satisfy the range. 2.6.0 also changed (2026-11-27): no DLE exchange when the
+peer does not support it. 2.5.0 added a connect retry on connection
+establishment failure (default 2).
 
 ## UART corruption saga (Phase-3.5, this codebase ↔ host MCU wire)
 

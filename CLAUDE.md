@@ -88,10 +88,11 @@ At boot, each slot whose NVS key holds a non-default name is flagged via `slotHa
 
 Declared in `platformio.ini` `lib_deps`:
 - `bblanchon/ArduinoJson@^7` — MsgPack codec.
+- `h2zero/NimBLE-Arduino@2.6.0` — BLE host (its own NimBLE sources, configured from the platform's sdkconfig).
 
-The Vernier driver lives in-tree at `lib/GoGoVernier/`. Its own `library.json` pulls in `h2zero/NimBLE-Arduino@^2.0.0` transitively, so PlatformIO sees it on every build without an explicit entry. The previous external `MomePP/GDXLib` + `MomePP/ArduinoBLE` pair has been removed — `gogo_vernier::GoGoVernier` replaces both.
+The Vernier driver lives in-tree at `lib/GoGoVernier/`. Its own `library.json` asks for `h2zero/NimBLE-Arduino@^2.0.0`; `platformio.ini` pins `NimBLE-Arduino @ 2.6.0` as well (Arduino 4.x needs 2.6.0 or later). The previous external `MomePP/GDXLib` + `MomePP/ArduinoBLE` pair has been removed — `gogo_vernier::GoGoVernier` replaces both.
 
-The platform is pinned to a fixed `pioarduino/platform-espressif32` release (see the comment above `platform =` in `platformio.ini`), not the floating `stable` and not the upstream Espressif platform.
+The platform is PlatformIO's own `espressif32 @ 9.0.0` (Arduino-ESP32 4.0.0 on ESP-IDF 6.1.1), pinned exactly (see the comment above `platform =` in `platformio.ini` and `.claude/notes/official-espressif32-platform.md`). Until 2026-12-03 it was the pioarduino `55.03.38-1` release (Arduino 3.3.8 / IDF 5.5.4). The platform's build script appends `CORE_DEBUG_LEVEL=0` and `-Wall -Wextra`, so `build_unflags` removes them; `lib_archive = no` keeps the libraries linked as objects; `combine-firmware.py` runs `tool-esptool`'s native `esptool` binary. `h2zero/NimBLE-Arduino` is pinned to 2.6.0 in `lib_deps`, the first release that builds on Arduino 4.x. The BT controller blobs come with the platform's `framework-arduinoespressif32-esp32c3-libs`, so a platform bump needs a BLE re-bench with a real sensor (`d2pio-debug-findings.md`, "Build / platform").
 
 ## Code Quality Rules
 
