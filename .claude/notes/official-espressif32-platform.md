@@ -64,8 +64,12 @@ took the closed FILE's deleted lock (`_vfprintf_r` → `__retarget_lock_acquire_
 sends both to `/dev/null` with `freopen` instead. On every fixed image the GoGo received 60–61 values reports at develop's
 cadence; no frame loss showed.
 
+Stack headroom, from scratch debug images of develop and of this branch (`6168fda`) with `hwm-probe-patch.py` applied to `loop()`
+(logs `uxTaskGetSystemState`'s high-water marks every 5 s; never committed), the same bench run: the lowest free stack per task
+over the run is in `hwm-min-develop.txt` and `hwm-min-pr.txt`. `nimble_host` has 3064 B free of 5120 on develop and 2028 B free
+of 4096 here, the same ~2060 B used; every other task is within 340 B of develop.
+
 ## Untested
 
 - Link loss and the background reconnect: the sensor runs on battery, so switching it off needs someone at the bench.
-- NimBLE host-task stack headroom: the firmware does not log it.
 - The debug log with a monitor attached but not reading.
