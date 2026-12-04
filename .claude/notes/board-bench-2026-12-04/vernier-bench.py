@@ -1,7 +1,7 @@
-"""Vernier co-MCU bench on board B: flash the C3, connect slot 0 from the GoGo, stream 60 s.
+"""Vernier co-MCU bench: flash the C3, connect slot 0 from the GoGo, stream STREAM_S seconds (default 60).
 
-usage: python3 vernier-bench.py <label> <factory.bin>
-The C3 must be on /dev/cu.usbmodem1401 (its own USB). Board B (HID D83BDA4475E8) is the host.
+usage: [C3_PORT=…] [GOGO_SN=…] [STREAM_S=…] python3 vernier-bench.py <label> <factory.bin> [--no-log]
+Defaults: board B (HID D83BDA4475E8) with its C3 on /dev/cu.usbmodem1401. Slot state changes print live.
 """
 import os, struct, subprocess, sys, threading, time
 
@@ -9,12 +9,12 @@ import hid
 import serial
 
 ESPTOOL = os.path.expanduser("~/.platformio/packages/tool-esptool/esptool")
-C3_PORT = "/dev/cu.usbmodem1401"
-GOGO_SN = "D83BDA4475E8"
+C3_PORT = os.environ.get("C3_PORT", "/dev/cu.usbmodem1401")
+GOGO_SN = os.environ.get("GOGO_SN", "D83BDA4475E8")
 VID, PID, RAWHID = 0x0461, 0x0020, 0xFF00
 SLOT_REPORT, VALUES_REPORT = 23, 25
 SUBSCRIBE, CONNECT, FORGET = 5, 6, 7
-STREAM_S = 60
+STREAM_S = int(os.environ.get("STREAM_S", "60"))
 
 label, image = sys.argv[1], sys.argv[2]
 log, stop = [], threading.Event()
@@ -68,7 +68,7 @@ def send(*b):
 send(SUBSCRIBE, 0, 1)
 t_connect = time.time()
 send(CONNECT, 0)
-connected_at, last_sub, slot, values = None, time.time(), {}, []
+connected_at, last_sub, slot, values, prev = None, time.time(), {}, [], {}
 while time.time() - (connected_at or t_connect) < (STREAM_S if connected_at else 30):
     if time.time() - last_sub > 3:
         send(SUBSCRIBE, 0, 0)
@@ -80,6 +80,9 @@ while time.time() - (connected_at or t_connect) < (STREAM_S if connected_at else
     if r[0] == SLOT_REPORT and r[1] == 0:
         slot = dict(connected=r[2] & 1, state=r[5], battery=r[6], rssi=struct.unpack("b", bytes([r[7]]))[0],
                     period=r[8], fields=r[9], name=bytes(r[11:43]).split(b"\0")[0].decode(errors="replace"))
+        if (slot["connected"], slot["state"]) != (prev.get("connected"), prev.get("state")):
+            print(f"[{label}] t={time.time() - t_connect:6.1f} s slot connected={slot['connected']} state={slot['state']} {slot['name']}", flush=True)
+        prev = slot
         if slot["connected"] and not connected_at:
             connected_at = time.time()
     elif r[0] == VALUES_REPORT and r[1] == 0 and r[3] == 0 and r[4]:
@@ -99,7 +102,7 @@ dev.close()
 stop.set()
 time.sleep(0.5)
 keys = ("E (", "W (", "[E]", "[W]", "rror", "anic", "Guru", "MTU", "mtu", "onnect", "stack", "heap", "lost", "HELLO", "ACK")
-with open(f"{os.path.dirname(os.path.abspath(__file__))}/c3-log-{label}.txt", "w") as f:
+with open(f"{os.path.dirname(os.path.abspath(__file__))}/../tmp/hw/c3-log-{label}.txt", "w") as f:
     f.writelines(f"{t:8.3f} {l}\n" for t, l in log)
 print(f"[{label}] C3 log: {len(log)} lines; notable:")
 for t, l in log:

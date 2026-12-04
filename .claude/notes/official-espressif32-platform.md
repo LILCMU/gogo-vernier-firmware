@@ -70,8 +70,26 @@ from boot to 85 s (connect and streaming; the Forget and disconnect at about 87 
 `hwm-min-develop.txt` and `hwm-min-pr.txt`. `nimble_host` has 3064 B free of 5120 on develop and 2028 B free of 4096 here, the same
 ~2060 B used; every other task is within 340 B of develop.
 
+## Link loss (2026-12-04, office bench)
+
+Board A (GoGo 7, HID `206EF1B46320`) as the host this time, its C3 (`48:F6:EE:27:FF:E4`, which ran Tasmota before) flashed over
+its own USB; the same GDX-ACC `0H4008J2`. A C3 flashed over USB does not tell the GoGo, so board A stayed locked to Tasmota and
+passed no Vernier traffic until HID `CMD_COMCU_RESET` (category 0, cmd 101) re-ran the co-MCU auto-detect, which then
+reported Vernier. `board-bench-2026-12-04/link-loss.py` runs `vernier-bench.py` with `STREAM_S=130` and puts up a dialog telling the
+owner to switch the sensor off 15 s after the first connect and on 25 s later. The owner switched it each time.
+
+| Image | Connect | Link lost (slot freed) | Back after the ON cue | Values reports in 130 s | C3 log |
+|---|---|---|---|---|---|
+| develop (`55.03.38-1`), debug | 7.0 s | 18 s after the OFF cue, on a `CMD_GET_STATUS` timeout | 4.7 s, slot `GDX-ACC 0H4008J2` | 116, longest gap 15.6 s | 1 failed attempt (2 s backoff), then connected |
+| PR with `6835ef3`, debug | 7.0 s | 9 s after the OFF cue, on a failed write | 7.7 s, slot `GDX-ACC 0H4008J2` | 105, longest gap 26.8 s | 2 failed attempts (2 s, then 4 s backoff), then connected |
+
+Both images print `slot 0: BLE link lost, slot freed, reconnecting in the background`, retry with the same backoff, and reconnect
+to the same sensor without a host command; streaming resumes at 1 Hz. The cue times are when each dialog appeared, not when the
+owner switched, so the loss and outage times are not comparable across the runs. The PR run noticed the loss sooner (its next write
+failed; develop waited for a status timeout), which put one more failed attempt and the 4 s backoff inside the outage. Outputs:
+`linkloss-develop.txt` and `linkloss-pr.txt`.
+
 ## Untested
 
-- Link loss and the background reconnect: the sensor runs on battery, so switching it off needs someone at the bench.
 - The debug log with a monitor attached but not reading.
 - Task stacks during Forget/disconnect (NimBLE `close()` on UartTask): the stack probe's last sample came before it.

@@ -1,0 +1,39 @@
+[linkloss-pr] flash (0, ['', 'Hard resetting via RTS pin...'])
+[linkloss-pr] t=   0.0 s slot connected=0 state=0 
+[linkloss-pr] t=   0.0 s slot connected=0 state=1 
+[linkloss-pr] t=   7.0 s slot connected=1 state=2 GDX-ACC 0H4008J2
+[cue 13:51:25] Switch the Go Direct sensor OFF now
+button returned:OK, gave up:false
+[linkloss-pr] t=  30.8 s slot connected=0 state=0 
+[cue 13:51:50] Switch the Go Direct sensor back ON now
+button returned:OK, gave up:false
+[linkloss-pr] t=  54.7 s slot connected=1 state=2 GDX-ACC 0H4008J2
+[linkloss-pr] slot 0: {'connected': 1, 'state': 2, 'battery': 90, 'rssi': -55, 'period': 3, 'fields': 11, 'name': 'GDX-ACC 0H4008J2'}
+[linkloss-pr] connect -> connected: 7.04 s
+[linkloss-pr] values reports: 105 in 129.5 s; gap min/median/max 0.80/1.05/26.81 s; first/last field 0: -0.108 / -0.065
+[linkloss-pr] C3 log: 1497 lines; notable:
+     0.41 [0;31mE (525) ARDUINO: nvs_get_str len fail: deviceName0 NOT_FOUND[0m
+     0.41 [0;31mE (526) ARDUINO: nvs_get_str len fail: deviceName1 NOT_FOUND[0m
+     0.41 [0;31mE (526) ARDUINO: nvs_get_str len fail: deviceName2 NOT_FOUND[0m
+    20.18 [0;32mI (20253) ARDUINO: BLE init done, setMTU(247) -> ok, getMTU()=247[0m
+    25.68 D (25617) ARDUINO: NimBLEClient connected[0m
+    25.68 [0;32mI (25617) ARDUINO: MTU = 247 (settle 0ms)[0m
+    25.68 [0;32mI (25717) ARDUINO: char props: cmd[w=0 wnr=1] rsp[notify=1 indicate=0] MTU=247[0m
+    27.14 [0;32mI (27097) ARDUINO: auto-connect: no C_SET_PERIOD after 5000 ms, starting without the host[0m
+    50.97 [0;31mE (50947) ARDUINO: xport.write failed cmd=0x19[0m
+    50.97 [0;33mW (50948) Timer: Timer not stopped[0m
+    50.97 [0;33mW (50949) ARDUINO: slot 0: BLE link lost, slot freed, reconnecting in the background[0m
+    51.99 [0;32mI (51952) ARDUINO: slot 0: reconnect attempt queued[0m
+    56.87 [0;31mE (56958) ARDUINO: scan complete, no match[0m
+    56.87 [0;31mE (56958) ARDUINO: open failed (no peer or connect rejected)[0m
+    56.87 [0;32mI (56958) ARDUINO: slot 0: reconnect attempt failed, next in 2000 ms[0m
+    58.91 [0;32mI (58956) ARDUINO: slot 0: reconnect attempt queued[0m
+    63.99 [0;31mE (63963) ARDUINO: scan complete, no match[0m
+    63.99 [0;31mE (63963) ARDUINO: open failed (no peer or connect rejected)[0m
+    63.99 [0;32mI (63963) ARDUINO: slot 0: reconnect attempt failed, next in 4000 ms[0m
+    67.85 [0;32mI (67963) ARDUINO: slot 0: reconnect attempt queued[0m
+    73.33 D (73325) ARDUINO: NimBLEClient connected[0m
+    73.33 [0;32mI (73326) ARDUINO: MTU = 247 (settle 0ms)[0m
+    73.33 [0;32mI (73432) ARDUINO: char props: cmd[w=0 wnr=1] rsp[notify=1 indicate=0] MTU=247[0m
+   157.27 [0;32mI (157229) ARDUINO: disconnect addr=ec:f6:4c:eb:4d:53[0m
+   157.27 [0;33mW (157237) Timer: Timer not stopped[0m
