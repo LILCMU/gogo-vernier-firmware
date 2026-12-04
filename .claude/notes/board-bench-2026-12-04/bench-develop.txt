@@ -1,0 +1,15 @@
+[develop-3.3.8] flash (0, ['', 'Hard resetting via RTS pin...'])
+[develop-3.3.8] slot 0: {'connected': 1, 'state': 2, 'battery': 80, 'rssi': -58, 'period': 3, 'fields': 11, 'name': 'GDX-ACC 0H4008J2'}
+[develop-3.3.8] connect -> connected: 7.16 s
+[develop-3.3.8] values reports: 60 in 59.0 s; gap min/median/max 0.80/1.05/1.09 s; first/last field 0: 0.107 / 0.131
+[develop-3.3.8] C3 log: 865 lines; notable:
+     0.26 [0;31mE (273) ARDUINO: nvs_get_str len fail: deviceName0 NOT_FOUND[0m
+     0.26 [0;31mE (274) ARDUINO: nvs_get_str len fail: deviceName1 NOT_FOUND[0m
+     0.26 [0;31mE (274) ARDUINO: nvs_get_str len fail: deviceName2 NOT_FOUND[0m
+    20.21 [0;32mI (20117) ARDUINO: BLE init done, setMTU(247) -> ok, getMTU()=247[0m
+    25.71 D (25589) ARDUINO: NimBLEClient connected[0m
+    25.71 [0;32mI (25590) ARDUINO: MTU = 247 (settle 0ms)[0m
+    25.71 [0;32mI (25696) ARDUINO: char props: cmd[w=0 wnr=1] rsp[notify=1 indicate=0] MTU=247[0m
+    27.27 [0;32mI (27119) ARDUINO: auto-connect: no C_SET_PERIOD after 5000 ms, starting without the host[0m
+    87.33 [0;32mI (87249) ARDUINO: disconnect addr=ec:f6:4c:eb:4d:53[0m
+    87.33 [0;33mW (87257) Timer: Timer not stopped[0m

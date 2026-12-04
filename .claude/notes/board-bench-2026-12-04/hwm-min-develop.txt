@@ -1,0 +1,9 @@
+BleWorker 3704
+IDLE 2032
+Tmr Svc 3832
+UartTask 4652
+VernierTask 6228
+btController 3160
+esp_timer 8360
+loopTask 4832
+nimble_host 3064

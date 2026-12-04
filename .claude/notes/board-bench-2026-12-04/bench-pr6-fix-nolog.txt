@@ -1,0 +1,5 @@
+[pr6-fix-debug-nolog] flash (0, ['', 'Hard resetting via RTS pin...'])
+[pr6-fix-debug-nolog] slot 0: {'connected': 1, 'state': 2, 'battery': 80, 'rssi': -57, 'period': 3, 'fields': 11, 'name': 'GDX-ACC 0H4008J2'}
+[pr6-fix-debug-nolog] connect -> connected: 6.98 s
+[pr6-fix-debug-nolog] values reports: 60 in 59.0 s; gap min/median/max 0.80/1.05/1.09 s; first/last field 0: 0.136 / 0.131
+[pr6-fix-debug-nolog] C3 log: 0 lines; notable:

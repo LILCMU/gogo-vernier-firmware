@@ -1,0 +1,5 @@
+[pr6-fix-release] flash (0, ['', 'Hard resetting via RTS pin...'])
+[pr6-fix-release] slot 0: {'connected': 1, 'state': 2, 'battery': 80, 'rssi': -61, 'period': 3, 'fields': 11, 'name': 'GDX-ACC 0H4008J2'}
+[pr6-fix-release] connect -> connected: 7.12 s
+[pr6-fix-release] values reports: 60 in 59.0 s; gap min/median/max 0.79/1.05/1.08 s; first/last field 0: -0.041 / 0.160
+[pr6-fix-release] C3 log: 10 lines; notable:

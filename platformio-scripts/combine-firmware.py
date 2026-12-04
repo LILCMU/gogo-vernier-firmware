@@ -7,30 +7,28 @@
 
 Import("env")
 
-import sys, shutil, os
-from colorama import Fore, Back, Style
+import shutil, os, subprocess
+from colorama import Fore
 from os.path import join
 
-sys.path.append(join(env.PioPlatform().get_package_dir("tool-esptoolpy")))
-import esptool
+# tool-esptool is a native binary, not an importable Python package.
+ESPTOOL = join(env.PioPlatform().get_package_dir("tool-esptool"), "esptool")
 
 
 def esptool_call(cmd):
-    try:
-        esptool.main(cmd)
-    except SystemExit as e:
-        # Fetch sys.exit() without leaving the script
-        if e.code == 0:
-            return True
-        else:
-            print(f"❌ esptool failed with exit code: {e.code}")
-            return False
+    exit_code = subprocess.call([ESPTOOL] + cmd)
+    if exit_code != 0:
+        print(f"❌ esptool failed with exit code: {exit_code}")
+    return exit_code == 0
 
 
 def export_firmware_name(env):
     feature_string = ''
     debug_string = ''
+    # The platform's build script leaves empty '' entries in CPPDEFINES; ''[0] raises.
     for each_defined in env['CPPDEFINES']:
+        if isinstance(each_defined, str):
+            continue
         if each_defined[0] == 'FIRMWARE_FEATURE_FLAG':
             feature_string = str(each_defined[1])
 
@@ -87,8 +85,11 @@ def esp32_create_combined_bin(source, target, env):
     cmd += [hex(app_offset), firmware_name]
 
     print()
-    # print(Fore.RED + 'Using esptool.py arguments: %s' % ' '.join(cmd))
-    esptool_call(cmd)
+    if os.path.exists(new_file_name):
+        os.remove(new_file_name)
+    if not esptool_call(cmd) or not os.path.isfile(new_file_name):
+        print(Fore.RED + f"merge-bin failed, no factory image produced: {new_file_name}")
+        env.Exit(1)
 
     # INFO: export firmware file to `./dist`
     dist_dir = join(env["PROJECT_DIR"], "dist")

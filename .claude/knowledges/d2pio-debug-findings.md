@@ -15,8 +15,9 @@ saga. All of the architectural work referenced in the original
   FreeRTOS queue → `waitForSample`).
 - Per-instance `UartAdapter` send mutex closes the shared-`_doc`
   race.
-- `fclose(stdout)` + `esp_log_set_vprintf(serial_log_vprintf)`
-  silence ESP-IDF / NimBLE-host stdio bleed onto UART0.
+- `freopen("/dev/null")` of stdout/stderr +
+  `esp_log_set_vprintf(serial_log_vprintf)`
+  silence ESP-IDF / NimBLE-Arduino stdio bleed onto UART0.
 - Slot pool (3-slot `slots[]` array, first-free allocation,
   per-slot NVS `deviceName{0..N}` persistence).
 - Per-frame `dev` byte on every per-slot wire frame; T_DEV_LIST
@@ -228,8 +229,8 @@ that interleaving doesn't matter.
 
 ### Pin to a tested platform release
 
-`pioarduino/platform-espressif32` ships precompiled BT controller libs
-(`libbtdm_app.a`, `libbtbb.a`) bundled with each release. Library API
+The platform's esp32c3 libs package ships precompiled BT controller libs
+(`libbtdm_app.a`, `libbtbb.a`, `libphy.a`) bundled with each release. Library API
 revisions can break the host-side stack between minor releases (saw
 this with arduino-esp32-libs 5.5.0 → 5.5.4 — `r_lld_env_init`
 NULL-fn-ptr crash inside `esp_bt_controller_init`).
@@ -240,7 +241,7 @@ to `h2zero/NimBLE-Arduino`. The lesson: when a "stable" release
 suddenly breaks BLE init, suspect a libs version drift before
 suspecting your own code.
 
-Current pin (v2.2.0 onward): `55.03.38-1` (Arduino 3.3.8, IDF 5.5.4).
+pioarduino pin (v2.2.0 to v2.3.0): `55.03.38-1` (Arduino 3.3.8, IDF 5.5.4).
 v2.0.0 to v2.1.0 were built against the floating `stable` URL; the
 v2.1.0 image's app descriptor reads Arduino 3.3.8 / IDF v5.5.4, and
 `55.03.38-1` was `stable` on its build date (2026-05-23), so v2.2.0
@@ -248,16 +249,77 @@ pins that release to keep the toolchain (and BT blobs) identical.
 By 2026-10 `stable` had moved to `55.03.312-1` (Arduino 3.3.12,
 IDF 5.5.5), which no shipped image was benched on.
 
-### h2zero/NimBLE-Arduino on arduino-esp32 3.3.x
+Current pin: PlatformIO's official `espressif32 @ 9.0.0` (Arduino 4.0.0, IDF v6.1.1).
+Its C3 libs package carries new `libbtdm_app` / `libbtbb` / `libphy` blobs. A
+release on this pin needs the BLE bench below. Decisions and build evidence:
+`.claude/notes/official-espressif32-platform.md`.
 
-h2zero compiles against the bundled NimBLE host (no vendored stack on
-this platform) — same blob version as the BT controller, no
-version-skew failure mode. That's why we picked it over the
-arduino-esp32 bundled `BLE` library: the bundled BLE auto-MTU bug
-(unconditional `ble_gattc_exchange_mtu` after connect, with no
-EALREADY tolerance) was the GDX-LC connect-failure root cause, and
+BLE bench for a platform bump (what the 3.3.8 → 4.0.0 move changes):
+- Controller: new `libbtdm_app` / `libbtbb` / `libphy`; sdkconfig adds
+  `BT_CTRL_BLE_MIN_CONN_INTERVAL_ENABLE` and `BT_BLE_HOST_ALLOW_SUB_SPEC_MIN_CONN_INT`
+  (intervals below 7.5 ms become allowed; GoGoVernier asks for exactly 7.5 ms).
+  Connect, MTU exchange to 247, push-mode sample rate, link-loss report within
+  the 2 s supervision cap, the background reconnect backoff.
+- Host: NimBLE-Arduino's own NimBLE sources are compiled into the image; only
+  their `CONFIG_BT_NIMBLE_*` values come from the libs' sdkconfig. Between the
+  two platforms `MSYS_1` goes 12 × 256 B → 30 × 512 B (about 12 KB more heap),
+  the NimBLE host task stack 5120 → 4096 B (`NIMBLE_HS_STACK_SIZE`; the notify
+  callback and the debug log run on it), L2CAP COC 0 → 1, `VS_SUPPORT` y → n.
+  `MYNEWT_VAL_BLE_EXT_ADV` stays 0, so scan and connect still use the legacy
+  `ble_gap_disc` / `ble_gap_connect`. Watch the host task's stack high-water mark in
+  the debug env and the free heap after two sensors connect.
+- Core: the 4.0.0 `esp32-hal-bt.c` tracks BT memory release and wraps
+  `esp_bt_mem_release` / `esp_bt_controller_mem_release` (the platform's build
+  script adds the `--wrap` flags). `initArduino()` releases BLE memory unless
+  `bleInUse()` is true; NimBLE-Arduino 2.6.0 defines it as `true` (a strong
+  `bleInUse` symbol is in the ELF), so BLE memory stays. A first BLE init after boot proves it.
+- Core: `HWCDC` (the C3's `Serial` here) was rewritten in 4.0.0; on the C3 it
+  detects an open host from IN tokens only (the DTR event does not exist there).
+  Check the debug log with a monitor attached, detached, and attached but not
+  reading: a `Serial.write` from the log hook can wait up to 20 × 100 ms.
+
+### Closed stdout/stderr crash on IDF 6.1
+
+The first host command after boot (first BLE init) panicked with `Load
+access fault`, MTVAL 0x17: `xTaskRemoveFromEventList` <-
+`xQueueSemaphoreTake` <- `__retarget_lock_acquire_recursive` <-
+`_vfprintf_r`. Cause: `fclose(stdout)` runs `__retarget_lock_close_recursive`
+on the FILE's lock (esp_libc `locks.c` `_lock_close`: `vSemaphoreDelete`)
+but `stdout`/`stderr` and every task's reent keep pointing at the FILE, so
+a later `printf` takes the deleted mutex. The callers are NimBLE-Arduino's
+`NIMBLE_LOGx`, which is `console_printf` at `CONFIG_NIMBLE_CPP_LOG_LEVEL` =
+`CORE_DEBUG_LEVEL` (4 in the debug env; the release ELF has no NimBLE
+`printf` callers); the host's own `MODLOG` goes through `esp_log`.
+IDF 5.3.1 and 6.1 close the lock the same way and both open the std files
+with `fopen` at startup (the 5.5.4 sources were not read), so the mechanism
+is not new in 6.1; only the use-after-free no longer lands on intact memory
+(inferred, not bisected). The 55.03.38-1 image (IDF 5.5.4) ran the same
+`fclose` without a fault.
+
+Fix: `freopen("/dev/null", ...)`. `/dev/null` is registered at startup in
+this build (`CONFIG_VFS_INITIALIZE_DEV_NULL=y` in the C3 libs sdkconfig,
+`vfs_null_*` and `esp_sys_init_fn_init_vfs_nullfs` in the ELF), and
+`main.cpp` refuses to build without that option. freopen keeps the FILE
+object and its lock on success; in the toolchain's `libc.a`, `_freopen_r`
+calls `__retarget_lock_close_recursive` only on its open-failure path
+(disassembled). Bench: first BLE init with the debug image and a sensor
+connect; nothing from stdio may appear on UART0.
+
+### h2zero/NimBLE-Arduino on arduino-esp32 3.3.x / 4.x
+
+h2zero compiles its own copy of the NimBLE host into the image
+(`lib*/NimBLE-Arduino/nimble/nimble/host/src/*.c.o`) and takes the
+`CONFIG_BT_NIMBLE_*` values from the core's `sdkconfig.h`. Only the controller
+and the VHCI glue come from the core's libs.
+That is why we picked it over the arduino-esp32 bundled `BLE` library: the
+bundled BLE auto-MTU bug (unconditional `ble_gattc_exchange_mtu` after connect,
+with no EALREADY tolerance) was the GDX-LC connect-failure root cause, and
 h2zero exposes `exchangeMTU` as an opt-in flag that handles EALREADY
 gracefully.
+
+Arduino 4.x needs NimBLE-Arduino 2.6.0 (`CONFIG_BT_NIMBLE_EXT_ADV` became
+`MYNEWT_VAL_BLE_EXT_ADV`); `platformio.ini` pins it so a cached older copy cannot
+satisfy `^2.0.0`.
 
 ## UART corruption saga (Phase-3.5, this codebase ↔ host MCU wire)
 
@@ -299,23 +361,25 @@ Arduino 2.5.0", "(3624) ARDUINO:", etc.) — vernier's own debug log
 output appearing on the protocol wire.
 
 Cause: `ARDUINO_USB_CDC_ON_BOOT=1` + `Serial.setDebugOutput(true)`
-only redirects `esp_log` (path 1). It does NOT touch stdio. The
-bundled IDF NimBLE host stack (separate from h2zero's Arduino
-wrapper) uses `MODLOG_DFLT` which expands to raw `printf`. `printf`
-writes to `stdout` whose default fd is UART0 = same hardware as
-our `gogoSerial`.
+only redirects `esp_log` (path 1). It does NOT touch stdio.
+NimBLE-Arduino's C++ `NIMBLE_LOGx` macros expand to `console_printf`,
+a raw `printf` (the host's own `MODLOG` goes through `esp_log`), and
+some IDF code calls `printf`/`puts` directly. `printf` writes to
+`stdout` whose default fd is UART0 = same hardware as our `gogoSerial`.
 
 Two log paths confirmed:
 1. arduino-esp32 `log_*()` with `USE_ESP_IDF_LOG` → `esp_log` →
    `setDebugOutput`-installed vprintf → USB-CDC ✓
-2. raw `printf` / `puts` / `fwrite` from IDF / NimBLE-host →
+2. raw `printf` / `puts` / `fwrite` from IDF / NimBLE-Arduino →
    stdio → UART0 ✗
 
-Fix: `fclose(stdout); fclose(stderr);` early in `setup()` to kill
-path 2. `esp_log_set_vprintf(serial_log_vprintf)` installed
-explicitly to guarantee path 1 keeps writing via `Serial.write()`
-directly (bypassing stdio entirely) so closing stdout doesn't
-break visible logs.
+Fix: `freopen("/dev/null", "w", stdout)` and the same for stderr, early
+in `setup()`, to kill path 2. `esp_log_set_vprintf(serial_log_vprintf)`
+installed explicitly to guarantee path 1 keeps writing via
+`Serial.write()` directly (bypassing stdio entirely) so silencing stdout
+doesn't break visible logs. The first version called `fclose(stdout);
+fclose(stderr);`; that crashes on Arduino 4.0.0 / IDF 6.1.1, see "Closed
+stdout/stderr crash on IDF 6.1" above.
 
 ### Layer 3 — host-side wire-noise handling
 
