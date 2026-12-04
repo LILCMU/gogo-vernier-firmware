@@ -87,7 +87,7 @@ Both images print `slot 0: BLE link lost, slot freed, reconnecting in the backgr
 to the same sensor without a host command; streaming resumes at 1 Hz. Both free the slot when NimBLE reports the disconnect; the
 failed `0x19` write in both logs is `close()` stopping a dead link. On develop a `CMD_GET_STATUS` was in flight, so the release
 waited for its 3 s timeout (`req_mutex`). The cue times are when each dialog appeared, not when the owner switched: the last sample
-came 17.5 s after the OFF cue on develop and 9 s after it on the PR, so the PR's earlier loss and its extra failed attempt inside
+came about 16 s after the OFF cue on develop and about 8 s after it on the PR, so the PR's earlier loss and its extra failed attempt inside
 the outage come from the owner switching sooner, not from faster detection. Outputs:
 `linkloss-develop.txt` and `linkloss-pr.txt`.
 
