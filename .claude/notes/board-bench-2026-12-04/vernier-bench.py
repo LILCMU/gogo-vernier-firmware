@@ -102,7 +102,7 @@ dev.close()
 stop.set()
 time.sleep(0.5)
 keys = ("E (", "W (", "[E]", "[W]", "rror", "anic", "Guru", "MTU", "mtu", "onnect", "stack", "heap", "lost", "HELLO", "ACK")
-with open(f"{os.path.dirname(os.path.abspath(__file__))}/../tmp/hw/c3-log-{label}.txt", "w") as f:
+with open(f"{os.path.dirname(os.path.abspath(__file__))}/c3-log-{label}.txt", "w") as f:
     f.writelines(f"{t:8.3f} {l}\n" for t, l in log)
 print(f"[{label}] C3 log: {len(log)} lines; notable:")
 for t, l in log:

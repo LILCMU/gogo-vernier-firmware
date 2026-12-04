@@ -80,13 +80,15 @@ owner to switch the sensor off 15 s after the first connect and on 25 s later. T
 
 | Image | Connect | Link lost (slot freed) | Back after the ON cue | Values reports in 130 s | C3 log |
 |---|---|---|---|---|---|
-| develop (`55.03.38-1`), debug | 7.0 s | 18 s after the OFF cue, on a `CMD_GET_STATUS` timeout | 4.7 s, slot `GDX-ACC 0H4008J2` | 116, longest gap 15.6 s | 1 failed attempt (2 s backoff), then connected |
-| PR with `6835ef3`, debug | 7.0 s | 9 s after the OFF cue, on a failed write | 7.7 s, slot `GDX-ACC 0H4008J2` | 105, longest gap 26.8 s | 2 failed attempts (2 s, then 4 s backoff), then connected |
+| develop (`55.03.38-1`), debug | 7.0 s | 18 s after the OFF cue | 4.7 s, slot `GDX-ACC 0H4008J2` | 116, longest gap 15.6 s | 1 failed attempt (2 s backoff), then connected |
+| PR with `6835ef3`, debug | 7.0 s | 9 s after the OFF cue | 7.7 s, slot `GDX-ACC 0H4008J2` | 105, longest gap 26.8 s | 2 failed attempts (2 s, then 4 s backoff), then connected |
 
 Both images print `slot 0: BLE link lost, slot freed, reconnecting in the background`, retry with the same backoff, and reconnect
-to the same sensor without a host command; streaming resumes at 1 Hz. The cue times are when each dialog appeared, not when the
-owner switched, so the loss and outage times are not comparable across the runs. The PR run noticed the loss sooner (its next write
-failed; develop waited for a status timeout), which put one more failed attempt and the 4 s backoff inside the outage. Outputs:
+to the same sensor without a host command; streaming resumes at 1 Hz. Both free the slot when NimBLE reports the disconnect; the
+failed `0x19` write in both logs is `close()` stopping a dead link. On develop a `CMD_GET_STATUS` was in flight, so the release
+waited for its 3 s timeout (`req_mutex`). The cue times are when each dialog appeared, not when the owner switched: the last sample
+came 17.5 s after the OFF cue on develop and 9 s after it on the PR, so the PR's earlier loss and its extra failed attempt inside
+the outage come from the owner switching sooner, not from faster detection. Outputs:
 `linkloss-develop.txt` and `linkloss-pr.txt`.
 
 ## Untested
