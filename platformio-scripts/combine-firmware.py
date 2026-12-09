@@ -1,26 +1,7 @@
-# Typical layout of the generated file:
-#    Offset | File
-# -  0x1000 | ~\.platformio\packages\framework-arduinoespressif32\tools\sdk\esp32\bin\bootloader_dout_40m.bin
-# -  0x8000 | ~\ESPEasy\.pio\build\<env name>\partitions.bin
-# -  0xe000 | ~\.platformio\packages\framework-arduinoespressif32\tools\partitions\boot_app0.bin
-# - 0x10000 | ~\ESPEasy\.pio\build\<env name>/<built binary>.bin
-
 Import("env")
 
-import shutil, os, subprocess
-from colorama import Fore
+import shutil, os
 from os.path import join
-
-# The platform runs esptool from its own Python environment ($PYTHONEXE), which
-# holds esptool's dependencies; the Python PlatformIO itself runs on does not.
-ESPTOOL = [env.subst("$PYTHONEXE"), "-m", "esptool"]
-
-
-def esptool_call(cmd):
-    exit_code = subprocess.call(ESPTOOL + cmd)
-    if exit_code != 0:
-        print(f"❌ esptool failed with exit code: {exit_code}")
-    return exit_code == 0
 
 
 def export_firmware_name(env):
@@ -35,58 +16,12 @@ def export_firmware_name(env):
 
     return "gogo-co-firmware-" + feature_string + debug_string
 
-def esp32_create_combined_bin(source, target, env):
-    #print("Generating combined binary for serial flashing")
-    # The offset from begin of the file where the app0 partition starts
-    # This is defined in the partition .csv file
-    app_offset = 0x10000     # default value for "old" scheme
-
-    new_file_name = env.subst("$BUILD_DIR/${PROGNAME}.factory.bin")
+def export_to_dist(source, target, env):
     firmware_name = env.subst("$BUILD_DIR/${PROGNAME}.bin")
-
-    sections = env.subst(env.get("FLASH_EXTRA_IMAGES"))
-    chip = env.get("BOARD_MCU")
-
-    flash_size = env.BoardConfig().get("upload.flash_size", "16MB")
-    flash_freq = env.BoardConfig().get("build.f_flash", "40000000L")
-    flash_freq = str(flash_freq).replace("L", "")
-    flash_freq = str(int(int(flash_freq) / 1000000)) + "m"
-    flash_mode = env.BoardConfig().get("build.flash_mode", "dio")
-    memory_type = env.BoardConfig().get("build.arduino.memory_type", "qio_qspi")
-
-    if flash_mode == "qio" or flash_mode == "qout":
-        flash_mode = "dio"
-    if memory_type == "opi_opi" or memory_type == "opi_qspi":
-        flash_mode = "dout"
-    cmd = [
-        "--chip",
-        chip,
-        "merge-bin",
-        "-o",
-        new_file_name,
-        "--flash-mode",
-        flash_mode,
-        "--flash-freq",
-        flash_freq,
-        "--flash-size",
-        flash_size,
-    ]
-
-    print()
-    print(Fore.YELLOW + "    Offset   | File")
-    for section in sections:
-        sect_adr, sect_file = section.split(" ", 1)
-        print(Fore.RED + f" -  {sect_adr.ljust(8)} | {sect_file}")
-        cmd += [sect_adr, sect_file]
-
-    print(Fore.RED + f" -  {hex(app_offset).ljust(8)} | {firmware_name}")
-    cmd += [hex(app_offset), firmware_name]
-
-    print()
-    if os.path.exists(new_file_name):
-        os.remove(new_file_name)
-    if not esptool_call(cmd) or not os.path.isfile(new_file_name):
-        print(Fore.RED + f"merge-bin failed, no factory image produced: {new_file_name}")
+    # The platform's own post-action writes the factory image before this one runs.
+    factory_name = env.subst("$BUILD_DIR/${PROGNAME}.factory.bin")
+    if not os.path.isfile(factory_name) or os.path.getmtime(factory_name) < os.path.getmtime(firmware_name):
+        print(f"no factory image from this build: {factory_name}")
         env.Exit(1)
 
     # INFO: export firmware file to `./dist`
@@ -98,9 +33,9 @@ def esp32_create_combined_bin(source, target, env):
     combine_firmware_path = join(dist_dir, gogo_firmware_name + ".factory.bin")
     firmware_path = join(dist_dir, gogo_firmware_name + ".bin")
 
-    shutil.copy2(new_file_name, combine_firmware_path)
+    shutil.copy2(factory_name, combine_firmware_path)
     shutil.copy2(firmware_name, firmware_path)
 
-    print(Fore.BLUE + "export firmware to ./dist/" + gogo_firmware_name + "(.factory).bin")
+    print("export firmware to ./dist/" + gogo_firmware_name + "(.factory).bin")
 
-env.AddPostAction("$BUILD_DIR/${PROGNAME}.bin", esp32_create_combined_bin)
+env.AddPostAction("$BUILD_DIR/${PROGNAME}.bin", export_to_dist)

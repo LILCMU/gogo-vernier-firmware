@@ -315,8 +315,13 @@ differs only where the two platforms' build scripts differ:
   moves. `ARDUINO_USB_MSC_ON_BOOT` / `ARDUINO_USB_DFU_ON_BOOT` are not defined; the
   core reads them only in `#if` tests, where undefined is 0.
 - esptool 5.6.0 from `tool-esptoolpy` in the platform's own Python environment
-  (official: the native `tool-esptool`, 5.4.0). The platform also writes
-  `firmware.factory.bin` itself; `combine-firmware.py` still merges its own for `dist/`.
+  (official: the native `tool-esptool`, 5.4.0). The platform writes
+  `firmware.factory.bin` itself, with offsets from `FLASH_EXTRA_IMAGES` and
+  `$ESP32_APP_OFFSET` and the flash parameters from the board JSON;
+  `combine-firmware.py` copies it to `dist/`, and fails the build when the file is
+  missing or older than `firmware.bin`. The bench flashes it with the platform's
+  esptool (`penv/bin/esptool`, `--before usb-reset --after hard-reset write-flash`,
+  all in 5.6.0).
 - NimBLE host task: `CONFIG_BT_NIMBLE_HOST_TASK_STACK_SIZE` is 4096 in the 61.04.00
   libs, and `esp_nimble_enable` in both ELFs creates the task with `lui a2,0x1`
   (4096 B, priority 21). The stack bench on the official image measured about 2060 B
