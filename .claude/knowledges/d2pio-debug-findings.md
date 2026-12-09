@@ -249,10 +249,20 @@ pins that release to keep the toolchain (and BT blobs) identical.
 By 2026-10 `stable` had moved to `55.03.312-1` (Arduino 3.3.12,
 IDF 5.5.5), which no shipped image was benched on.
 
-Current pin: PlatformIO's official `espressif32 @ 9.0.0` (Arduino 4.0.0, IDF v6.1.1).
-Its C3 libs package carries new `libbtdm_app` / `libbtbb` / `libphy` blobs. A
-release on this pin needs the BLE bench below. Decisions and build evidence:
-`.claude/notes/official-espressif32-platform.md`.
+PlatformIO's official `espressif32 @ 9.0.0` (v2.3.1, 2026-12-03 to 2026-12-09): the same
+Arduino 4.0.0 / IDF v6.1.1 as below, benched on a board; evidence under "History" in
+`.claude/notes/pioarduino-platform.md`.
+
+Current pin: pioarduino `61.04.00` (Arduino 4.0.0, IDF v6.1.1), the exact release asset
+URL, since 2026-12-09. It installs Espressif's 4.0.0 core and its
+`framework-arduinoespressif32-libs @ 6.1.1+sha.051e4c4eb20`. The libs' `esp32c3/`
+directory is byte-identical to the official platform's
+`framework-arduinoespressif32-esp32c3-libs @ 4.0.0` (`diff -r`: only packaging files
+differ; `sdkconfig`, both `sdkconfig.h`, every archive including `libbtdm_app` /
+`libbtbb` / `libphy`, `ld/` and `flags/` match), and the Arduino core sources differ
+only in packaging files. Every sdkconfig value named below therefore holds on both
+platforms. A release on this pin still needs the BLE bench below with a real sensor.
+Decisions and the build comparison: `.claude/notes/pioarduino-platform.md`.
 
 BLE bench for a platform bump (what the 3.3.8 → 4.0.0 move changes):
 - Controller: new `libbtdm_app` / `libbtbb` / `libphy`; sdkconfig adds
@@ -269,14 +279,50 @@ BLE bench for a platform bump (what the 3.3.8 → 4.0.0 move changes):
   `ble_gap_disc` / `ble_gap_connect`. Watch the host task's stack high-water mark in
   the debug env and the free heap after two sensors connect.
 - Core: the 4.0.0 `esp32-hal-bt.c` tracks BT memory release and wraps
-  `esp_bt_mem_release` / `esp_bt_controller_mem_release` (the platform's build
-  script adds the `--wrap` flags). `initArduino()` releases BLE memory unless
-  `bleInUse()` is true; NimBLE-Arduino 2.6.0 defines it as `true` (a strong
-  `bleInUse` symbol is in the ELF), so BLE memory stays. A first BLE init after boot proves it.
+  `esp_bt_mem_release` / `esp_bt_controller_mem_release` (PlatformIO's official
+  build script adds the `--wrap` flags; pioarduino's does not, see the next section).
+  `initArduino()` releases BLE memory unless `bleInUse()` is true; NimBLE-Arduino
+  2.6.0 defines it as `true` (a strong `bleInUse` symbol is in the ELF), so BLE memory
+  stays. A first BLE init after boot proves it.
 - Core: `HWCDC` (the C3's `Serial` here) was rewritten in 4.0.0; on the C3 it
   detects an open host from IN tokens only (the DTR event does not exist there).
   Check the debug log with a monitor attached, detached, and attached but not
   reading: a `Serial.write` from the log hook can wait up to 20 × 100 ms.
+
+### pioarduino 61.04.00 vs official 9.0.0: build script, same core
+
+Same Arduino 4.0.0 core, same libs, same toolchain (`toolchain-riscv32-esp
+15.2.0+20251204`, `cc1plus` and `ld` md5 equal). The image built from this tree
+differs only where the two platforms' build scripts differ:
+
+- No `CORE_DEBUG_LEVEL=0` appended and no `-Wall -Wextra` added. Every compile line
+  of both envs (259 each) carries one `-DCORE_DEBUG_LEVEL=` with the env's own level
+  and neither warning flag, so `platformio.ini` has no `build_unflags` for them.
+- Libraries link as objects: `builder/main.py` sets `lib_archive` to false when the
+  project does not set it, so `platformio.ini` has no `lib_archive`.
+- No `-Wl,--wrap=esp_panic_handler`, `esp_bt_mem_release` or
+  `esp_bt_controller_mem_release` (the official `platformio-build.py` adds them). On
+  pioarduino the core's `__wrap_esp_panic_handler` (the `set_arduino_panic_handler`
+  hook), `handle_custom_backtrace` and the BT release-flag tracking are not linked;
+  the image is 296 B (release) / 300 B (debug) smaller in `.flash.text`, RAM equal.
+  This firmware calls neither `set_arduino_panic_handler` nor `btStart*`;
+  `initArduino()` never reaches `esp_bt_mem_release` here (BLE: `bleInUse()` is true;
+  Classic: the C3 has none, `_classicMemReleased` starts true). Code that wants
+  `set_arduino_panic_handler` must add `-Wl,--wrap=esp_panic_handler` itself.
+- `ARDUINO_RUNNING_CORE` / `ARDUINO_EVENT_RUNNING_CORE` come from the sdkconfig
+  (0, the C3 is unicore) instead of the official script's hard-coded 1;
+  `xTaskCreateUniversal` ignores the core under `CONFIG_FREERTOS_UNICORE`, so no task
+  moves. `ARDUINO_USB_MSC_ON_BOOT` / `ARDUINO_USB_DFU_ON_BOOT` are not defined; the
+  core reads them only in `#if` tests, where undefined is 0.
+- esptool 5.6.0 from `tool-esptoolpy` in the platform's own Python environment
+  (official: the native `tool-esptool`, 5.4.0). The platform also writes
+  `firmware.factory.bin` itself; `combine-firmware.py` still merges its own for `dist/`.
+- NimBLE host task: `CONFIG_BT_NIMBLE_HOST_TASK_STACK_SIZE` is 4096 in the 61.04.00
+  libs, and `esp_nimble_enable` in both ELFs creates the task with `lui a2,0x1`
+  (4096 B, priority 21). The stack bench on the official image measured about 2060 B
+  used, so about 2 KB free; the pioarduino image runs the same host code (no NimBLE
+  or BT symbol differs in size) on the same stack, so the figure is expected to
+  carry over (not probed on a board).
 
 ### Closed stdout/stderr crash on IDF 6.1
 
@@ -297,7 +343,8 @@ is not new in 6.1; only the use-after-free no longer lands on intact memory
 `fclose` without a fault.
 
 Fix: `freopen("/dev/null", ...)`. `/dev/null` is registered at startup in
-this build (`CONFIG_VFS_INITIALIZE_DEV_NULL=y` in the C3 libs sdkconfig,
+this build (`CONFIG_VFS_INITIALIZE_DEV_NULL=y` in the C3 libs sdkconfig, the same in
+the official and pioarduino 61.04.00 libs;
 `vfs_null_*` and `esp_sys_init_fn_init_vfs_nullfs` in the ELF), and
 `main.cpp` refuses to build without that option. freopen keeps the FILE
 object and its lock on success; in the toolchain's `libc.a`, `_freopen_r`

@@ -11,12 +11,13 @@ import shutil, os, subprocess
 from colorama import Fore
 from os.path import join
 
-# tool-esptool is a native binary, not an importable Python package.
-ESPTOOL = join(env.PioPlatform().get_package_dir("tool-esptool"), "esptool")
+# The platform runs esptool from its own Python environment ($PYTHONEXE), which
+# holds esptool's dependencies; the Python PlatformIO itself runs on does not.
+ESPTOOL = [env.subst("$PYTHONEXE"), "-m", "esptool"]
 
 
 def esptool_call(cmd):
-    exit_code = subprocess.call([ESPTOOL] + cmd)
+    exit_code = subprocess.call(ESPTOOL + cmd)
     if exit_code != 0:
         print(f"❌ esptool failed with exit code: {exit_code}")
     return exit_code == 0
@@ -25,10 +26,7 @@ def esptool_call(cmd):
 def export_firmware_name(env):
     feature_string = ''
     debug_string = ''
-    # The platform's build script leaves empty '' entries in CPPDEFINES; ''[0] raises.
     for each_defined in env['CPPDEFINES']:
-        if isinstance(each_defined, str):
-            continue
         if each_defined[0] == 'FIRMWARE_FEATURE_FLAG':
             feature_string = str(each_defined[1])
 
