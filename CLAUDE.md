@@ -23,7 +23,7 @@ pio run -t clean
 pio check -e check_medium_or_high_defects   # cppcheck static analysis
 ```
 
-After every successful build, `platformio-scripts/combine-firmware.py` runs `esptool merge-bin` and copies both `*.bin` and `*.factory.bin` into `./dist/`. The filename is derived from `FIRMWARE_FEATURE_FLAG` + `FIRMWARE_DEBUG_FLAG` build defines, e.g. `gogo-co-firmware-vernier-debug.bin`. `compilation-db.py` runs pre-build to refresh `compile_commands.json` for clangd.
+After every successful build, `platformio-scripts/combine-firmware.py` copies `firmware.bin` and the `firmware.factory.bin` the platform merges itself into `./dist/`, and fails the build when the factory image is missing or older than `firmware.bin`. The filename is derived from `FIRMWARE_FEATURE_FLAG` + `FIRMWARE_DEBUG_FLAG` build defines, e.g. `gogo-co-firmware-vernier-debug.bin`. `compilation-db.py` runs pre-build to refresh `compile_commands.json` for clangd.
 
 ## Architecture
 
@@ -92,7 +92,7 @@ Declared in `platformio.ini` `lib_deps`:
 
 The Vernier driver lives in-tree at `lib/GoGoVernier/`. Its own `library.json` asks for `h2zero/NimBLE-Arduino@^2.0.0`; the pin above narrows that. The previous external `MomePP/GDXLib` + `MomePP/ArduinoBLE` pair has been removed — `gogo_vernier::GoGoVernier` replaces both.
 
-The platform is PlatformIO's own `espressif32 @ 9.0.0` (Arduino-ESP32 4.0.0 on ESP-IDF 6.1.1), pinned exactly (see the comment above `platform =` in `platformio.ini` and `.claude/notes/official-espressif32-platform.md`). The platform's build script appends `CORE_DEBUG_LEVEL=0` and `-Wall -Wextra`, so `build_unflags` removes them; `lib_archive = no` keeps the libraries linked as objects; `combine-firmware.py` runs `tool-esptool`'s native `esptool` binary. The BT controller blobs come with the platform's `framework-arduinoespressif32-esp32c3-libs`, so a platform bump needs a BLE re-bench with a real sensor (`d2pio-debug-findings.md`, "Build / platform").
+The platform is pioarduino's final Arduino-ESP32 4.0.0 release, `61.04.00` (ESP-IDF 6.1.1), pinned to the exact release asset URL (see the comment above `platform =` in `platformio.ini` and `.claude/notes/pioarduino-platform.md`); never the floating `.../stable/...` URL. Its `platform.json` installs the framework and the precompiled libs from Espressif's 4.0.0 release, so there is no `platform_packages` override. The platform neither forces `CORE_DEBUG_LEVEL=0` nor adds `-Wall -Wextra`, and it links libraries as objects unless `lib_archive` says otherwise, so none of those are set here. The platform merges `firmware.factory.bin` itself (`esp32_create_combined_bin` in its `builder/main.py`), so `combine-firmware.py` only copies it. The BT controller blobs and the sdkconfig come with the platform's `framework-arduinoespressif32-libs`; its C3 files are byte-identical to PlatformIO's official `espressif32 @ 9.0.0` C3 libs package, but a platform bump still needs a BLE re-bench with a real sensor (`d2pio-debug-findings.md`, "Build / platform").
 
 ## Code Quality Rules
 
