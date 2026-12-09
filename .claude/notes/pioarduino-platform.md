@@ -35,7 +35,7 @@ Both built from this tree's sources in the same project directory with workspace
 - **Compile line of `src/main.cpp`** (release and debug): the same flags except four defines the official script adds (`ARDUINO_RUNNING_CORE=1`, `ARDUINO_EVENT_RUNNING_CORE=1`, `ARDUINO_USB_MSC_ON_BOOT=0`, `ARDUINO_USB_DFU_ON_BOOT=0`) and `-DCHIP_HAVE_CONFIG_H` from the pioarduino libs script. The first two come from the sdkconfig on pioarduino (0 on the unicore C3; `xTaskCreateUniversal` ignores the core id under `CONFIG_FREERTOS_UNICORE`); the last two are read only in `#if` tests.
 - **NimBLE host task stack**: `CONFIG_BT_NIMBLE_HOST_TASK_STACK_SIZE` is 4096 in the 61.04.00 C3 sdkconfig, as in official 9.0.0; `esp_nimble_enable` disassembles to the same `xTaskCreatePinnedToCore` call with a 4096-byte stack in both ELFs. The 2026-12-04 stack probe measured about 2060 B used on the official image, so about 2 KB free; this image has the same host code and stack.
 - **Python**: Homebrew PlatformIO 6.2.0 runs on Python 3.14; the platform builds in its own `~/.platformio/penv` (Python 3.14.10, esptool 5.6.0).
-- `pio check` was not rerun: the sources and `check_tool` settings are untouched.
+- `pio check -e check_medium_or_high_defects`: 5 high (four are cppcheck failing to expand `ARDUINOJSON_BEGIN_PUBLIC_NAMESPACE` in ArduinoJson's `preprocessor.hpp`, one is `src/main.cpp:12`, the `#error` guard, because cppcheck has no `sdkconfig.h`; the 2026-12-03 note below counted 5 high on both platforms). `pio check -e release --skip-packages --severity=low`: no defects.
 
 ## Untested
 
