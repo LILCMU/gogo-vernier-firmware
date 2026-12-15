@@ -1,0 +1,7 @@
+[pr8-release] flash (0, ['', 'Hard resetting via RTS pin...'])
+[pr8-release] t=   0.0 s slot connected=0 state=1 
+[pr8-release] t=   7.0 s slot connected=1 state=2 GDX-ACC 0H4008J2
+[pr8-release] slot 0: {'connected': 1, 'state': 2, 'battery': 85, 'rssi': -48, 'period': 3, 'fields': 11, 'name': 'GDX-ACC 0H4008J2'}
+[pr8-release] connect -> connected: 7.0 s
+[pr8-release] values reports: 61 in 59.8 s; gap min/median/max 0.80/1.05/1.08 s; first/last field 0: 0.088 / -0.041
+[pr8-release] C3 log: 10 lines; notable:

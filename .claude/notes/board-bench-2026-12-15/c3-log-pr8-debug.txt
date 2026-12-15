@@ -1,0 +1,865 @@
+   0.202 ESP-ROM:esp32c3-api1-20210207
+   0.202 Build:Feb  7 2021
+   0.202 rst:0x15 (USB_UART_CHIP_RESET),boot:0xd (SPI_FAST_FLASH_BOOT)
+   0.202 Saved PC:0x4038ad0c
+   0.202 SPIWP:0xee
+   0.202 mode:DIO, clock div:1
+   0.202 load:0x3fcd5830,len:0x108c
+   0.202 load:0x403cbf10,len:0xba0
+   0.202 load:0x403ce710,len:0x2f80
+   0.202 entry 0x403cbf10
+   0.273 =========== Before Setup Start ===========
+   0.273 Chip Info:
+   0.273 ------------------------------------------
+   0.273   Model             : ESP32-C3
+   0.273   Package           : 0
+   0.273   Revision          : 0.04
+   0.273   Cores             : 1
+   0.273   CPU Frequency     : 160 MHz
+   0.273   XTAL Frequency    : 40 MHz
+   0.273   Features Bitfield : 0x00000012
+   0.273   Embedded Flash    : No
+   0.273   Embedded PSRAM    : No
+   0.273   2.4GHz WiFi       : Yes
+   0.273   Classic BT        : No
+   0.273   BT Low Energy     : Yes
+   0.273   IEEE 802.15.4     : No
+   0.273 ------------------------------------------
+   0.273 INTERNAL Memory Info:
+   0.273 ------------------------------------------
+   0.273   Total Size        :   296980 B ( 290.0 KB)
+   0.273   Free Bytes        :   245236 B ( 239.5 KB)
+   0.273   Allocated Bytes   :    47312 B (  46.2 KB)
+   0.273   Minimum Free Bytes:   240260 B ( 234.6 KB)
+   0.273   Largest Free Block:   114676 B ( 112.0 KB)
+   0.273 ------------------------------------------
+   0.273 Flash Info:
+   0.273 ------------------------------------------
+   0.273   Chip Size         :  4194304B (4 MB)
+   0.273   Block Size        :    65536B (  64.0 KB)
+   0.273   Sector Size       :     4096B (   4.0 KB)
+   0.290   Page Size         :      256B (   0.2 KB)
+   0.290   Bus Speed         : 80 MHz
+   0.290   Flash Frequency   : 80 MHz (source: 80 MHz, divider: 1)
+   0.290   Bus Mode          : QIO
+   0.290 ------------------------------------------
+   0.290 Partitions Info:
+   0.290 ------------------------------------------
+   0.290                 nvs : addr: 0x00009000, size:    20.0 KB, type: DATA, subtype: NVS
+   0.290             otadata : addr: 0x0000E000, size:     8.0 KB, type: DATA, subtype: OTA
+   0.290                app0 : addr: 0x00010000, size:  1280.0 KB, type:  APP, subtype: OTA_0
+   0.290                app1 : addr: 0x00150000, size:  1280.0 KB, type:  APP, subtype: OTA_1
+   0.290              spiffs : addr: 0x00290000, size:  1408.0 KB, type: DATA, subtype: SPIFFS
+   0.290            coredump : addr: 0x003F0000, size:    64.0 KB, type: DATA, subtype: COREDUMP
+   0.290 ------------------------------------------
+   0.290 Software Info:
+   0.290 ------------------------------------------
+   0.290   Compile Date/Time : Dec  9 2026 13:18:09
+   0.290   ESP-IDF Version   : v6.1.1-dirty
+   0.290   Arduino Version   : 4.0.0
+   0.290 ------------------------------------------
+   0.290 Board Info:
+   0.409 ------------------------------------------
+   0.409   Arduino Board     : Espressif ESP32-C3-DevKitM-1
+   0.409   Arduino Variant   : esp32c3
+   0.409   Core Debug Level  : 4
+   0.409   Arduino Runs Core : 0
+   0.409   Arduino Events on : 0
+   0.409   Arduino USB Mode  : 1
+   0.409   CDC On Boot       : 1
+   0.409 ============ Before Setup End ============
+   0.409 [0;31mE (522) ARDUINO: nvs_get_str len fail: deviceName0 NOT_FOUND[0m
+   0.409 [0;31mE (523) ARDUINO: nvs_get_str len fail: deviceName1 NOT_FOUND[0m
+   0.409 [0;31mE (523) ARDUINO: nvs_get_str len fail: deviceName2 NOT_FOUND[0m
+   0.409 =========== After Setup Start ============
+   0.409 INTERNAL Memory Info:
+   0.409 ------------------------------------------
+   0.409   Total Size        :   296980 B ( 290.0 KB)
+   0.409   Free Bytes        :   213796 B ( 208.8 KB)
+   0.409   Allocated Bytes   :    78288 B (  76.5 KB)
+   0.409   Minimum Free Bytes:   213796 B ( 208.8 KB)
+   0.409   Largest Free Block:   114676 B ( 112.0 KB)
+   0.409 ------------------------------------------
+   0.409 GPIO Info:
+   0.409 ------------------------------------------
+   0.409   GPIO : BUS_TYPE[bus/unit][chan]
+   0.409   --------------------------------------
+   0.409      9 : GPIO
+   0.614     18 : USB_DM
+   0.614     19 : USB_DP
+   0.614     20 : UART_RX[0]
+   0.614     21 : UART_TX[0]
+   0.614 ============ After Setup End =============
+  20.325 [0;32mI (20249) ARDUINO: BLE init done, setMTU(247) -> ok, getMTU()=247[0m
+  20.325 [0;32mI (20251) ARDUINO: scan start name="proximity" timeout=5000ms[0m
+  25.210 [0;32mI (25254) ARDUINO: found peer name="GDX-ACC 0H4008J2" addr=ec:f6:4c:eb:4d:53 rssi=-45[0m
+  25.617 D (25596) ARDUINO: NimBLEClient connected[0m
+  25.617 [0;32mI (25597) ARDUINO: MTU = 247 (settle 0ms)[0m
+  25.617 D (25637) ARDUINO: GDX service discovered[0m
+  25.617 [0;32mI (25697) ARDUINO: char props: cmd[w=0 wnr=1] rsp[notify=1 indicate=0] MTU=247[0m
+  25.617 D (25727) ARDUINO: subscribed to response char[0m
+  25.617 D (25728) ARDUINO: xport write ok len=25 resp=0 cmd=0x1A rcnt=0xFE[0m
+  26.636 D (26747) ARDUINO: CMD_INIT ack[0m
+  26.636 D (26748) ARDUINO: xport write ok len=5 resp=0 cmd=0x55 rcnt=0xFD[0m
+  26.744 [0;32mI (26763) ARDUINO: device order="GDX-ACC" serial="0H4008J2" name="GDX-ACC 0H4008J2"[0m
+  26.744 D (26764) ARDUINO: xport write ok len=5 resp=0 cmd=0x51 rcnt=0xFC[0m
+  26.744 [0;32mI (26777) ARDUINO: available channel mask=0x00000FFE[0m
+  26.744 D (26778) ARDUINO: xport write ok len=6 resp=0 cmd=0x50 rcnt=0xFB[0m
+  26.744 [0;32mI (26793) ARDUINO: ch1 X-axis acceleration (m/s²)[0m
+  26.744 D (26794) ARDUINO: xport write ok len=6 resp=0 cmd=0x50 rcnt=0xFA[0m
+  26.744 [0;32mI (26808) ARDUINO: ch2 Y-axis acceleration (m/s²)[0m
+  26.744 D (26809) ARDUINO: xport write ok len=6 resp=0 cmd=0x50 rcnt=0xF9[0m
+  26.744 [0;32mI (26823) ARDUINO: ch3 Z-axis acceleration (m/s²)[0m
+  26.744 D (26824) ARDUINO: xport write ok len=6 resp=0 cmd=0x50 rcnt=0xF8[0m
+  26.744 [0;32mI (26838) ARDUINO: ch4 X-axis acceleration-high (m/s²)[0m
+  26.744 D (26839) ARDUINO: xport write ok len=6 resp=0 cmd=0x50 rcnt=0xF7[0m
+  26.744 [0;32mI (26853) ARDUINO: ch5 Y-axis acceleration-high (m/s²)[0m
+  26.744 D (26854) ARDUINO: xport write ok len=6 resp=0 cmd=0x50 rcnt=0xF6[0m
+  26.909 [0;32mI (26868) ARDUINO: ch6 Z-axis acceleration-high (m/s²)[0m
+  26.909 D (26869) ARDUINO: xport write ok len=6 resp=0 cmd=0x50 rcnt=0xF5[0m
+  26.909 [0;32mI (26883) ARDUINO: ch7 X-axis gyro (rad/s)[0m
+  26.909 D (26884) ARDUINO: xport write ok len=6 resp=0 cmd=0x50 rcnt=0xF4[0m
+  26.909 [0;32mI (26898) ARDUINO: ch8 Y-axis gyro (rad/s)[0m
+  26.909 D (26899) ARDUINO: xport write ok len=6 resp=0 cmd=0x50 rcnt=0xF3[0m
+  26.909 [0;32mI (26913) ARDUINO: ch9 Z-axis gyro (rad/s)[0m
+  26.909 D (26914) ARDUINO: xport write ok len=6 resp=0 cmd=0x50 rcnt=0xF2[0m
+  26.909 [0;32mI (26928) ARDUINO: ch10 Altitude (m)[0m
+  26.909 D (26929) ARDUINO: xport write ok len=6 resp=0 cmd=0x50 rcnt=0xF1[0m
+  26.909 [0;32mI (26943) ARDUINO: ch11 Angle (°)[0m
+  26.909 D (26946) ARDUINO: xport write ok len=5 resp=0 cmd=0x10 rcnt=0xF0[0m
+  26.909 [0;32mI (26965) ARDUINO: Start reading at 1000 ms period[0m
+  26.909 D (26968) ARDUINO: xport write ok len=15 resp=0 cmd=0x1B rcnt=0xEF[0m
+  26.909 D (26990) ARDUINO: xport write ok len=19 resp=0 cmd=0x18 rcnt=0xEE[0m
+  26.909 [0;32mI (27032) ARDUINO: streaming started period=1000ms mask=0x00000FFE[0m
+  27.114 [0;32mI (27034) ARDUINO: X-axis acceleration: 0.102472 m/s²[0m
+  27.114 [0;32mI (27034) ARDUINO: Y-axis acceleration: -0.136853 m/s²[0m
+  27.114 [0;32mI (27034) ARDUINO: Z-axis acceleration: 9.805501 m/s²[0m
+  27.114 [0;32mI (27036) ARDUINO: X-axis acceleration-high: -3.026271 m/s²[0m
+  27.114 [0;32mI (27036) ARDUINO: Y-axis acceleration-high: 0.248997 m/s²[0m
+  27.114 [0;32mI (27036) ARDUINO: Z-axis acceleration-high: 14.767435 m/s²[0m
+  27.114 [0;32mI (27036) ARDUINO: X-axis gyro: -0.000724 rad/s[0m
+  27.114 [0;32mI (27039) ARDUINO: Y-axis gyro: -0.004576 rad/s[0m
+  27.114 [0;32mI (27040) ARDUINO: Z-axis gyro: -0.002214 rad/s[0m
+  27.114 [0;32mI (27040) ARDUINO: Altitude: 362.372009 m[0m
+  27.114 [0;32mI (27040) ARDUINO: Angle: 1.000000 °[0m
+  27.114 [0;32mI (27040) ARDUINO: [0m
+  27.114 D (27065) ARDUINO: NVS slot 0: saving deviceName0 = GDX-ACC 0H4008J2[0m
+  27.114 [0;32mI (27068) ARDUINO: auto-connect: no C_SET_PERIOD after 5000 ms, starting without the host[0m
+  27.318 D (27278) ARDUINO: xport write ok len=5 resp=0 cmd=0x10 rcnt=0xED[0m
+  27.923 [0;32mI (28041) ARDUINO: X-axis acceleration: 0.068953 m/s²[0m
+  27.923 [0;32mI (28041) ARDUINO: Y-axis acceleration: -0.146429 m/s²[0m
+  27.923 [0;32mI (28041) ARDUINO: Z-axis acceleration: 9.829443 m/s²[0m
+  27.923 [0;32mI (28042) ARDUINO: X-axis acceleration-high: 4.635175 m/s²[0m
+  27.923 [0;32mI (28042) ARDUINO: Y-axis acceleration-high: -0.708684 m/s²[0m
+  27.923 [0;32mI (28042) ARDUINO: Z-axis acceleration-high: 14.767435 m/s²[0m
+  27.923 [0;32mI (28042) ARDUINO: X-axis gyro: 0.001405 rad/s[0m
+  27.923 [0;32mI (28042) ARDUINO: Y-axis gyro: -0.006705 rad/s[0m
+  27.923 [0;32mI (28043) ARDUINO: Z-axis gyro: 0.023328 rad/s[0m
+  27.923 [0;32mI (28043) ARDUINO: Altitude: 363.286224 m[0m
+  27.923 [0;32mI (28043) ARDUINO: Angle: 0.000000 °[0m
+  27.923 [0;32mI (28043) ARDUINO: [0m
+  28.940 [0;32mI (29044) ARDUINO: X-axis acceleration: 0.217394 m/s²[0m
+  28.940 [0;32mI (29044) ARDUINO: Y-axis acceleration: -0.141641 m/s²[0m
+  28.940 [0;32mI (29044) ARDUINO: Z-axis acceleration: 9.862962 m/s²[0m
+  28.940 [0;32mI (29045) ARDUINO: X-axis acceleration-high: 1.762133 m/s²[0m
+  28.940 [0;32mI (29045) ARDUINO: Y-axis acceleration-high: -1.666364 m/s²[0m
+  28.940 [0;32mI (29045) ARDUINO: Z-axis acceleration-high: 6.148309 m/s²[0m
+  28.940 [0;32mI (29045) ARDUINO: X-axis gyro: -0.012430 rad/s[0m
+  28.940 [0;32mI (29045) ARDUINO: Y-axis gyro: -0.009897 rad/s[0m
+  28.940 [0;32mI (29046) ARDUINO: Z-axis gyro: -0.033076 rad/s[0m
+  28.940 [0;32mI (29046) ARDUINO: Altitude: 363.201691 m[0m
+  28.940 [0;32mI (29046) ARDUINO: Angle: 1.000000 °[0m
+  28.940 [0;32mI (29046) ARDUINO: [0m
+  29.952 [0;32mI (30047) ARDUINO: X-axis acceleration: 0.078530 m/s²[0m
+  29.952 [0;32mI (30047) ARDUINO: Y-axis acceleration: -0.232621 m/s²[0m
+  29.952 [0;32mI (30048) ARDUINO: Z-axis acceleration: 9.800713 m/s²[0m
+  29.952 [0;32mI (30048) ARDUINO: X-axis acceleration-high: 8.465898 m/s²[0m
+  29.952 [0;32mI (30048) ARDUINO: Y-axis acceleration-high: -1.666364 m/s²[0m
+  29.952 [0;32mI (30048) ARDUINO: Z-axis acceleration-high: 16.682796 m/s²[0m
+  29.952 [0;32mI (30048) ARDUINO: X-axis gyro: 0.009919 rad/s[0m
+  29.952 [0;32mI (30048) ARDUINO: Y-axis gyro: 0.001809 rad/s[0m
+  29.952 [0;32mI (30049) ARDUINO: Z-axis gyro: 0.021199 rad/s[0m
+  29.952 [0;32mI (30049) ARDUINO: Altitude: 361.959808 m[0m
+  29.952 [0;32mI (30049) ARDUINO: Angle: 0.000000 °[0m
+  29.952 [0;32mI (30049) ARDUINO: [0m
+  30.977 [0;32mI (31050) ARDUINO: X-axis acceleration: 0.107260 m/s²[0m
+  30.977 [0;32mI (31050) ARDUINO: Y-axis acceleration: -0.203890 m/s²[0m
+  30.977 [0;32mI (31051) ARDUINO: Z-axis acceleration: 9.810289 m/s²[0m
+  30.977 [0;32mI (31051) ARDUINO: X-axis acceleration-high: 0.804452 m/s²[0m
+  30.977 [0;32mI (31051) ARDUINO: Y-axis acceleration-high: 1.206678 m/s²[0m
+  30.977 [0;32mI (31051) ARDUINO: Z-axis acceleration-high: 16.682796 m/s²[0m
+  30.977 [0;32mI (31051) ARDUINO: X-axis gyro: 0.004597 rad/s[0m
+  30.977 [0;32mI (31052) ARDUINO: Y-axis gyro: -0.001383 rad/s[0m
+  30.977 [0;32mI (31052) ARDUINO: Z-axis gyro: -0.005406 rad/s[0m
+  30.977 [0;32mI (31052) ARDUINO: Altitude: 363.687866 m[0m
+  30.977 [0;32mI (31052) ARDUINO: Angle: 1.000000 °[0m
+  30.977 [0;32mI (31052) ARDUINO: [0m
+  31.989 [0;32mI (32053) ARDUINO: X-axis acceleration: 0.116837 m/s²[0m
+  31.989 [0;32mI (32053) ARDUINO: Y-axis acceleration: -0.175160 m/s²[0m
+  31.989 [0;32mI (32053) ARDUINO: Z-axis acceleration: 9.853385 m/s²[0m
+  31.989 [0;32mI (32054) ARDUINO: X-axis acceleration-high: 0.804452 m/s²[0m
+  31.989 [0;32mI (32054) ARDUINO: Y-axis acceleration-high: -6.454768 m/s²[0m
+  31.989 [0;32mI (32054) ARDUINO: Z-axis acceleration-high: 15.725116 m/s²[0m
+  31.989 [0;32mI (32054) ARDUINO: X-axis gyro: -0.000724 rad/s[0m
+  31.989 [0;32mI (32054) ARDUINO: Y-axis gyro: 0.009259 rad/s[0m
+  31.989 [0;32mI (32055) ARDUINO: Z-axis gyro: -0.006470 rad/s[0m
+  31.989 [0;32mI (32055) ARDUINO: Altitude: 363.230743 m[0m
+  31.989 [0;32mI (32055) ARDUINO: Angle: 1.000000 °[0m
+  31.989 [0;32mI (32055) ARDUINO: [0m
+  33.011 [0;32mI (33056) ARDUINO: X-axis acceleration: 0.054588 m/s²[0m
+  33.011 [0;32mI (33056) ARDUINO: Y-axis acceleration: -0.179948 m/s²[0m
+  33.011 [0;32mI (33056) ARDUINO: Z-axis acceleration: 9.810289 m/s²[0m
+  33.011 [0;32mI (33057) ARDUINO: X-axis acceleration-high: -0.153229 m/s²[0m
+  33.011 [0;32mI (33057) ARDUINO: Y-axis acceleration-high: -7.412449 m/s²[0m
+  33.011 [0;32mI (33057) ARDUINO: Z-axis acceleration-high: 16.682796 m/s²[0m
+  33.011 [0;32mI (33057) ARDUINO: X-axis gyro: 0.019497 rad/s[0m
+  33.011 [0;32mI (33057) ARDUINO: Y-axis gyro: 0.000745 rad/s[0m
+  33.011 [0;32mI (33058) ARDUINO: Z-axis gyro: 0.029713 rad/s[0m
+  33.011 [0;32mI (33058) ARDUINO: Altitude: 362.715515 m[0m
+  33.011 [0;32mI (33058) ARDUINO: Angle: 0.000000 °[0m
+  33.011 [0;32mI (33058) ARDUINO: [0m
+  34.025 [0;32mI (34059) ARDUINO: X-axis acceleration: 0.112049 m/s²[0m
+  34.025 [0;32mI (34059) ARDUINO: Y-axis acceleration: -0.275716 m/s²[0m
+  34.025 [0;32mI (34060) ARDUINO: Z-axis acceleration: 9.791136 m/s²[0m
+  34.025 [0;32mI (34060) ARDUINO: X-axis acceleration-high: 0.804452 m/s²[0m
+  34.025 [0;32mI (34060) ARDUINO: Y-axis acceleration-high: -4.539407 m/s²[0m
+  34.025 [0;32mI (34060) ARDUINO: Z-axis acceleration-high: 9.021351 m/s²[0m
+  34.025 [0;32mI (34060) ARDUINO: X-axis gyro: 0.012047 rad/s[0m
+  34.025 [0;32mI (34061) ARDUINO: Y-axis gyro: 0.001809 rad/s[0m
+  34.025 [0;32mI (34061) ARDUINO: Z-axis gyro: 0.021199 rad/s[0m
+  34.025 [0;32mI (34061) ARDUINO: Altitude: 363.106567 m[0m
+  34.025 [0;32mI (34061) ARDUINO: Angle: 1.000000 °[0m
+  34.025 [0;32mI (34061) ARDUINO: [0m
+  35.049 [0;32mI (35062) ARDUINO: X-axis acceleration: 0.045011 m/s²[0m
+  35.049 [0;32mI (35062) ARDUINO: Y-axis acceleration: -0.246986 m/s²[0m
+  35.049 [0;32mI (35062) ARDUINO: Z-axis acceleration: 9.867750 m/s²[0m
+  35.049 [0;32mI (35063) ARDUINO: X-axis acceleration-high: 5.592855 m/s²[0m
+  35.049 [0;32mI (35063) ARDUINO: Y-axis acceleration-high: -5.497087 m/s²[0m
+  35.049 [0;32mI (35063) ARDUINO: Z-axis acceleration-high: 12.852074 m/s²[0m
+  35.049 [0;32mI (35063) ARDUINO: X-axis gyro: -0.001788 rad/s[0m
+  35.049 [0;32mI (35064) ARDUINO: Y-axis gyro: -0.001383 rad/s[0m
+  35.049 [0;32mI (35064) ARDUINO: Z-axis gyro: -0.004342 rad/s[0m
+  35.049 [0;32mI (35064) ARDUINO: Altitude: 363.140900 m[0m
+  35.049 [0;32mI (35064) ARDUINO: Angle: 0.000000 °[0m
+  35.049 [0;32mI (35064) ARDUINO: [0m
+  36.071 [0;32mI (36065) ARDUINO: X-axis acceleration: 0.121625 m/s²[0m
+  36.071 [0;32mI (36065) ARDUINO: Y-axis acceleration: -0.309235 m/s²[0m
+  36.071 [0;32mI (36065) ARDUINO: Z-axis acceleration: 9.882115 m/s²[0m
+  36.071 [0;32mI (36066) ARDUINO: X-axis acceleration-high: 0.804452 m/s²[0m
+  36.071 [0;32mI (36066) ARDUINO: Y-axis acceleration-high: -11.243172 m/s²[0m
+  36.071 [0;32mI (36066) ARDUINO: Z-axis acceleration-high: 16.682796 m/s²[0m
+  36.071 [0;32mI (36066) ARDUINO: X-axis gyro: 0.016304 rad/s[0m
+  36.071 [0;32mI (36066) ARDUINO: Y-axis gyro: 0.001809 rad/s[0m
+  36.071 [0;32mI (36067) ARDUINO: Z-axis gyro: 0.007364 rad/s[0m
+  36.071 [0;32mI (36067) ARDUINO: Altitude: 363.053711 m[0m
+  36.071 [0;32mI (36067) ARDUINO: Angle: 1.000000 °[0m
+  36.071 [0;32mI (36067) ARDUINO: [0m
+  37.091 [0;32mI (37068) ARDUINO: X-axis acceleration: 0.045011 m/s²[0m
+  37.091 [0;32mI (37068) ARDUINO: Y-axis acceleration: -0.290081 m/s²[0m
+  37.091 [0;32mI (37068) ARDUINO: Z-axis acceleration: 9.839020 m/s²[0m
+  37.091 [0;32mI (37070) ARDUINO: X-axis acceleration-high: 5.592855 m/s²[0m
+  37.091 [0;32mI (37070) ARDUINO: Y-axis acceleration-high: -1.666364 m/s²[0m
+  37.091 [0;32mI (37071) ARDUINO: Z-axis acceleration-high: 13.809754 m/s²[0m
+  37.091 [0;32mI (37072) ARDUINO: X-axis gyro: -0.003916 rad/s[0m
+  37.091 [0;32mI (37072) ARDUINO: Y-axis gyro: 0.005002 rad/s[0m
+  37.091 [0;32mI (37072) ARDUINO: Z-axis gyro: 0.009493 rad/s[0m
+  37.091 [0;32mI (37072) ARDUINO: Altitude: 362.839691 m[0m
+  37.091 [0;32mI (37073) ARDUINO: Angle: 0.000000 °[0m
+  37.091 [0;32mI (37073) ARDUINO: [0m
+  37.294 D (37373) ARDUINO: xport write ok len=5 resp=0 cmd=0x10 rcnt=0xEC[0m
+  38.110 [0;32mI (38074) ARDUINO: X-axis acceleration: 0.116837 m/s²[0m
+  38.110 [0;32mI (38074) ARDUINO: Y-axis acceleration: -0.227832 m/s²[0m
+  38.110 [0;32mI (38074) ARDUINO: Z-axis acceleration: 9.872539 m/s²[0m
+  38.110 [0;32mI (38075) ARDUINO: X-axis acceleration-high: 3.677494 m/s²[0m
+  38.110 [0;32mI (38075) ARDUINO: Y-axis acceleration-high: -4.539407 m/s²[0m
+  38.110 [0;32mI (38075) ARDUINO: Z-axis acceleration-high: 25.301922 m/s²[0m
+  38.110 [0;32mI (38075) ARDUINO: X-axis gyro: 0.014175 rad/s[0m
+  38.110 [0;32mI (38075) ARDUINO: Y-axis gyro: 0.027351 rad/s[0m
+  38.110 [0;32mI (38076) ARDUINO: Z-axis gyro: -0.021370 rad/s[0m
+  38.110 [0;32mI (38076) ARDUINO: Altitude: 362.963867 m[0m
+  38.110 [0;32mI (38076) ARDUINO: Angle: 1.000000 °[0m
+  38.110 [0;32mI (38076) ARDUINO: [0m
+  39.122 [0;32mI (39077) ARDUINO: X-axis acceleration: 0.145567 m/s²[0m
+  39.122 [0;32mI (39077) ARDUINO: Y-axis acceleration: -0.179948 m/s²[0m
+  39.122 [0;32mI (39077) ARDUINO: Z-axis acceleration: 9.839020 m/s²[0m
+  39.122 [0;32mI (39078) ARDUINO: X-axis acceleration-high: -3.026271 m/s²[0m
+  39.122 [0;32mI (39078) ARDUINO: Y-axis acceleration-high: 4.079720 m/s²[0m
+  39.122 [0;32mI (39078) ARDUINO: Z-axis acceleration-high: 4.232947 m/s²[0m
+  39.122 [0;32mI (39078) ARDUINO: X-axis gyro: -0.002852 rad/s[0m
+  39.122 [0;32mI (39078) ARDUINO: Y-axis gyro: -0.001383 rad/s[0m
+  39.122 [0;32mI (39079) ARDUINO: Z-axis gyro: -0.001149 rad/s[0m
+  39.122 [0;32mI (39079) ARDUINO: Altitude: 362.924255 m[0m
+  39.122 [0;32mI (39079) ARDUINO: Angle: 1.000000 °[0m
+  39.122 [0;32mI (39079) ARDUINO: [0m
+  40.141 [0;32mI (40080) ARDUINO: X-axis acceleration: 0.059376 m/s²[0m
+  40.141 [0;32mI (40080) ARDUINO: Y-axis acceleration: -0.232621 m/s²[0m
+  40.141 [0;32mI (40081) ARDUINO: Z-axis acceleration: 9.810289 m/s²[0m
+  40.141 [0;32mI (40081) ARDUINO: X-axis acceleration-high: -0.153229 m/s²[0m
+  40.141 [0;32mI (40081) ARDUINO: Y-axis acceleration-high: 1.206678 m/s²[0m
+  40.141 [0;32mI (40081) ARDUINO: Z-axis acceleration-high: 12.852074 m/s²[0m
+  40.141 [0;32mI (40081) ARDUINO: X-axis gyro: 0.013111 rad/s[0m
+  40.141 [0;32mI (40082) ARDUINO: Y-axis gyro: 0.014580 rad/s[0m
+  40.141 [0;32mI (40082) ARDUINO: Z-axis gyro: 0.040355 rad/s[0m
+  40.141 [0;32mI (40082) ARDUINO: Altitude: 363.500275 m[0m
+  40.141 [0;32mI (40082) ARDUINO: Angle: 0.000000 °[0m
+  40.141 [0;32mI (40082) ARDUINO: [0m
+  41.160 [0;32mI (41083) ARDUINO: X-axis acceleration: 0.140779 m/s²[0m
+  41.160 [0;32mI (41083) ARDUINO: Y-axis acceleration: -0.103334 m/s²[0m
+  41.160 [0;32mI (41083) ARDUINO: Z-axis acceleration: 9.839020 m/s²[0m
+  41.160 [0;32mI (41084) ARDUINO: X-axis acceleration-high: 0.804452 m/s²[0m
+  41.160 [0;32mI (41084) ARDUINO: Y-axis acceleration-high: -10.285491 m/s²[0m
+  41.160 [0;32mI (41084) ARDUINO: Z-axis acceleration-high: 14.767435 m/s²[0m
+  41.160 [0;32mI (41084) ARDUINO: X-axis gyro: -0.006045 rad/s[0m
+  41.160 [0;32mI (41084) ARDUINO: Y-axis gyro: 0.001809 rad/s[0m
+  41.160 [0;32mI (41085) ARDUINO: Z-axis gyro: -0.010727 rad/s[0m
+  41.160 [0;32mI (41085) ARDUINO: Altitude: 363.156769 m[0m
+  41.160 [0;32mI (41085) ARDUINO: Angle: 1.000000 °[0m
+  41.160 [0;32mI (41085) ARDUINO: [0m
+  41.977 [0;32mI (42086) ARDUINO: X-axis acceleration: 0.025857 m/s²[0m
+  41.977 [0;32mI (42086) ARDUINO: Y-axis acceleration: -0.232621 m/s²[0m
+  41.977 [0;32mI (42087) ARDUINO: Z-axis acceleration: 9.896481 m/s²[0m
+  41.977 [0;32mI (42087) ARDUINO: X-axis acceleration-high: -1.110910 m/s²[0m
+  41.977 [0;32mI (42087) ARDUINO: Y-axis acceleration-high: 0.248997 m/s²[0m
+  41.977 [0;32mI (42087) ARDUINO: Z-axis acceleration-high: 16.682796 m/s²[0m
+  41.977 [0;32mI (42087) ARDUINO: X-axis gyro: 0.015240 rad/s[0m
+  41.977 [0;32mI (42087) ARDUINO: Y-axis gyro: -0.004576 rad/s[0m
+  41.977 [0;32mI (42088) ARDUINO: Z-axis gyro: 0.016942 rad/s[0m
+  41.977 [0;32mI (42088) ARDUINO: Altitude: 363.331146 m[0m
+  41.977 [0;32mI (42088) ARDUINO: Angle: 0.000000 °[0m
+  41.977 [0;32mI (42088) ARDUINO: [0m
+  42.991 [0;32mI (43089) ARDUINO: X-axis acceleration: 0.121625 m/s²[0m
+  42.991 [0;32mI (43089) ARDUINO: Y-axis acceleration: -0.246986 m/s²[0m
+  42.991 [0;32mI (43090) ARDUINO: Z-axis acceleration: 9.800713 m/s²[0m
+  42.991 [0;32mI (43090) ARDUINO: X-axis acceleration-high: 5.592855 m/s²[0m
+  42.991 [0;32mI (43090) ARDUINO: Y-axis acceleration-high: -1.666364 m/s²[0m
+  42.991 [0;32mI (43090) ARDUINO: Z-axis acceleration-high: 16.682796 m/s²[0m
+  42.991 [0;32mI (43090) ARDUINO: X-axis gyro: 0.001405 rad/s[0m
+  42.991 [0;32mI (43090) ARDUINO: Y-axis gyro: 0.018837 rad/s[0m
+  42.991 [0;32mI (43091) ARDUINO: Z-axis gyro: 0.006300 rad/s[0m
+  42.991 [0;32mI (43091) ARDUINO: Altitude: 363.191132 m[0m
+  42.991 [0;32mI (43091) ARDUINO: Angle: 1.000000 °[0m
+  42.991 [0;32mI (43091) ARDUINO: [0m
+  44.006 [0;32mI (44092) ARDUINO: X-axis acceleration: 0.121625 m/s²[0m
+  44.006 [0;32mI (44092) ARDUINO: Y-axis acceleration: -0.203890 m/s²[0m
+  44.006 [0;32mI (44092) ARDUINO: Z-axis acceleration: 9.824655 m/s²[0m
+  44.006 [0;32mI (44093) ARDUINO: X-axis acceleration-high: 0.804452 m/s²[0m
+  44.006 [0;32mI (44093) ARDUINO: Y-axis acceleration-high: -0.708684 m/s²[0m
+  44.006 [0;32mI (44093) ARDUINO: Z-axis acceleration-high: 15.725116 m/s²[0m
+  44.006 [0;32mI (44093) ARDUINO: X-axis gyro: 0.006726 rad/s[0m
+  44.006 [0;32mI (44094) ARDUINO: Y-axis gyro: 0.010323 rad/s[0m
+  44.006 [0;32mI (44094) ARDUINO: Z-axis gyro: 0.015878 rad/s[0m
+  44.006 [0;32mI (44094) ARDUINO: Altitude: 362.807983 m[0m
+  44.006 [0;32mI (44094) ARDUINO: Angle: 1.000000 °[0m
+  44.006 [0;32mI (44094) ARDUINO: [0m
+  45.027 [0;32mI (45095) ARDUINO: X-axis acceleration: 0.179086 m/s²[0m
+  45.027 [0;32mI (45095) ARDUINO: Y-axis acceleration: -0.165583 m/s²[0m
+  45.027 [0;32mI (45095) ARDUINO: Z-axis acceleration: 9.901269 m/s²[0m
+  45.027 [0;32mI (45096) ARDUINO: X-axis acceleration-high: 4.635175 m/s²[0m
+  45.027 [0;32mI (45096) ARDUINO: Y-axis acceleration-high: 0.248997 m/s²[0m
+  45.027 [0;32mI (45096) ARDUINO: Z-axis acceleration-high: 11.894393 m/s²[0m
+  45.027 [0;32mI (45096) ARDUINO: X-axis gyro: 0.018432 rad/s[0m
+  45.027 [0;32mI (45096) ARDUINO: Y-axis gyro: -0.001383 rad/s[0m
+  45.027 [0;32mI (45097) ARDUINO: Z-axis gyro: 0.031842 rad/s[0m
+  45.027 [0;32mI (45097) ARDUINO: Altitude: 363.140900 m[0m
+  45.027 [0;32mI (45097) ARDUINO: Angle: 1.000000 °[0m
+  45.027 [0;32mI (45097) ARDUINO: [0m
+  46.040 [0;32mI (46098) ARDUINO: X-axis acceleration: 0.025857 m/s²[0m
+  46.040 [0;32mI (46098) ARDUINO: Y-axis acceleration: -0.242197 m/s²[0m
+  46.040 [0;32mI (46098) ARDUINO: Z-axis acceleration: 9.891692 m/s²[0m
+  46.040 [0;32mI (46099) ARDUINO: X-axis acceleration-high: -2.068590 m/s²[0m
+  46.040 [0;32mI (46099) ARDUINO: Y-axis acceleration-high: 3.122039 m/s²[0m
+  46.040 [0;32mI (46099) ARDUINO: Z-axis acceleration-high: 16.682796 m/s²[0m
+  46.040 [0;32mI (46099) ARDUINO: X-axis gyro: -0.003916 rad/s[0m
+  46.040 [0;32mI (46099) ARDUINO: Y-axis gyro: -0.001383 rad/s[0m
+  46.040 [0;32mI (46100) ARDUINO: Z-axis gyro: 0.015878 rad/s[0m
+  46.040 [0;32mI (46100) ARDUINO: Altitude: 363.109192 m[0m
+  46.040 [0;32mI (46100) ARDUINO: Angle: 0.000000 °[0m
+  46.040 [0;32mI (46100) ARDUINO: [0m
+  47.062 [0;32mI (47101) ARDUINO: X-axis acceleration: 0.030646 m/s²[0m
+  47.062 [0;32mI (47101) ARDUINO: Y-axis acceleration: -0.270928 m/s²[0m
+  47.062 [0;32mI (47102) ARDUINO: Z-axis acceleration: 9.815078 m/s²[0m
+  47.062 [0;32mI (47102) ARDUINO: X-axis acceleration-high: 0.804452 m/s²[0m
+  47.062 [0;32mI (47102) ARDUINO: Y-axis acceleration-high: -6.454768 m/s²[0m
+  47.062 [0;32mI (47102) ARDUINO: Z-axis acceleration-high: 12.852074 m/s²[0m
+  47.062 [0;32mI (47102) ARDUINO: X-axis gyro: -0.003916 rad/s[0m
+  47.062 [0;32mI (47103) ARDUINO: Y-axis gyro: 0.003938 rad/s[0m
+  47.062 [0;32mI (47103) ARDUINO: Z-axis gyro: 0.004172 rad/s[0m
+  47.062 [0;32mI (47103) ARDUINO: Altitude: 363.542542 m[0m
+  47.062 [0;32mI (47103) ARDUINO: Angle: 0.000000 °[0m
+  47.062 [0;32mI (47103) ARDUINO: [0m
+  47.469 D (47418) ARDUINO: xport write ok len=5 resp=0 cmd=0x10 rcnt=0xEB[0m
+  48.079 [0;32mI (48104) ARDUINO: X-axis acceleration: 0.083318 m/s²[0m
+  48.079 [0;32mI (48104) ARDUINO: Y-axis acceleration: -0.160795 m/s²[0m
+  48.079 [0;32mI (48104) ARDUINO: Z-axis acceleration: 9.829443 m/s²[0m
+  48.079 [0;32mI (48105) ARDUINO: X-axis acceleration-high: 4.635175 m/s²[0m
+  48.079 [0;32mI (48105) ARDUINO: Y-axis acceleration-high: 2.164358 m/s²[0m
+  48.079 [0;32mI (48105) ARDUINO: Z-axis acceleration-high: 16.682796 m/s²[0m
+  48.079 [0;32mI (48105) ARDUINO: X-axis gyro: -0.010302 rad/s[0m
+  48.079 [0;32mI (48106) ARDUINO: Y-axis gyro: 0.000745 rad/s[0m
+  48.079 [0;32mI (48106) ARDUINO: Z-axis gyro: 0.021199 rad/s[0m
+  48.079 [0;32mI (48106) ARDUINO: Altitude: 363.629730 m[0m
+  48.079 [0;32mI (48106) ARDUINO: Angle: 0.000000 °[0m
+  48.079 [0;32mI (48106) ARDUINO: [0m
+  49.102 [0;32mI (49107) ARDUINO: X-axis acceleration: 0.116837 m/s²[0m
+  49.102 [0;32mI (49107) ARDUINO: Y-axis acceleration: -0.199102 m/s²[0m
+  49.102 [0;32mI (49107) ARDUINO: Z-axis acceleration: 9.843808 m/s²[0m
+  49.102 [0;32mI (49108) ARDUINO: X-axis acceleration-high: 9.423578 m/s²[0m
+  49.102 [0;32mI (49108) ARDUINO: Y-axis acceleration-high: 4.079720 m/s²[0m
+  49.102 [0;32mI (49108) ARDUINO: Z-axis acceleration-high: 16.682796 m/s²[0m
+  49.102 [0;32mI (49108) ARDUINO: X-axis gyro: -0.001788 rad/s[0m
+  49.102 [0;32mI (49108) ARDUINO: Y-axis gyro: 0.014580 rad/s[0m
+  49.102 [0;32mI (49109) ARDUINO: Z-axis gyro: -0.019241 rad/s[0m
+  49.102 [0;32mI (49109) ARDUINO: Altitude: 363.450073 m[0m
+  49.102 [0;32mI (49109) ARDUINO: Angle: 1.000000 °[0m
+  49.102 [0;32mI (49109) ARDUINO: [0m
+  50.121 [0;32mI (50110) ARDUINO: X-axis acceleration: 0.126414 m/s²[0m
+  50.121 [0;32mI (50110) ARDUINO: Y-axis acceleration: -0.175160 m/s²[0m
+  50.121 [0;32mI (50110) ARDUINO: Z-axis acceleration: 9.910846 m/s²[0m
+  50.121 [0;32mI (50111) ARDUINO: X-axis acceleration-high: 0.804452 m/s²[0m
+  50.121 [0;32mI (50111) ARDUINO: Y-axis acceleration-high: -1.666364 m/s²[0m
+  50.121 [0;32mI (50111) ARDUINO: Z-axis acceleration-high: 10.936712 m/s²[0m
+  50.121 [0;32mI (50111) ARDUINO: X-axis gyro: -0.001788 rad/s[0m
+  50.121 [0;32mI (50111) ARDUINO: Y-axis gyro: 0.003938 rad/s[0m
+  50.121 [0;32mI (50112) ARDUINO: Z-axis gyro: -0.018177 rad/s[0m
+  50.121 [0;32mI (50112) ARDUINO: Altitude: 363.307373 m[0m
+  50.121 [0;32mI (50112) ARDUINO: Angle: 1.000000 °[0m
+  50.121 [0;32mI (50112) ARDUINO: [0m
+  51.142 [0;32mI (51113) ARDUINO: X-axis acceleration: 0.030646 m/s²[0m
+  51.142 [0;32mI (51113) ARDUINO: Y-axis acceleration: -0.227832 m/s²[0m
+  51.142 [0;32mI (51114) ARDUINO: Z-axis acceleration: 9.843808 m/s²[0m
+  51.142 [0;32mI (51114) ARDUINO: X-axis acceleration-high: 0.804452 m/s²[0m
+  51.142 [0;32mI (51114) ARDUINO: Y-axis acceleration-high: 1.206678 m/s²[0m
+  51.142 [0;32mI (51114) ARDUINO: Z-axis acceleration-high: 22.428881 m/s²[0m
+  51.142 [0;32mI (51115) ARDUINO: X-axis gyro: 0.002469 rad/s[0m
+  51.142 [0;32mI (51115) ARDUINO: Y-axis gyro: -0.016283 rad/s[0m
+  51.142 [0;32mI (51115) ARDUINO: Z-axis gyro: -0.011792 rad/s[0m
+  51.142 [0;32mI (51115) ARDUINO: Altitude: 363.014099 m[0m
+  51.142 [0;32mI (51115) ARDUINO: Angle: 0.000000 °[0m
+  51.142 [0;32mI (51115) ARDUINO: [0m
+  52.156 [0;32mI (52116) ARDUINO: X-axis acceleration: 0.049799 m/s²[0m
+  52.156 [0;32mI (52116) ARDUINO: Y-axis acceleration: -0.223044 m/s²[0m
+  52.156 [0;32mI (52116) ARDUINO: Z-axis acceleration: 9.829443 m/s²[0m
+  52.156 [0;32mI (52117) ARDUINO: X-axis acceleration-high: -3.026271 m/s²[0m
+  52.156 [0;32mI (52117) ARDUINO: Y-axis acceleration-high: 0.248997 m/s²[0m
+  52.156 [0;32mI (52117) ARDUINO: Z-axis acceleration-high: 19.555840 m/s²[0m
+  52.156 [0;32mI (52117) ARDUINO: X-axis gyro: 0.004597 rad/s[0m
+  52.156 [0;32mI (52117) ARDUINO: Y-axis gyro: 0.001809 rad/s[0m
+  52.156 [0;32mI (52118) ARDUINO: Z-axis gyro: 0.007364 rad/s[0m
+  52.156 [0;32mI (52118) ARDUINO: Altitude: 363.806763 m[0m
+  52.156 [0;32mI (52118) ARDUINO: Angle: 0.000000 °[0m
+  52.156 [0;32mI (52118) ARDUINO: [0m
+  53.181 [0;32mI (53119) ARDUINO: X-axis acceleration: 0.092895 m/s²[0m
+  53.181 [0;32mI (53119) ARDUINO: Y-axis acceleration: -0.227832 m/s²[0m
+  53.181 [0;32mI (53119) ARDUINO: Z-axis acceleration: 9.805501 m/s²[0m
+  53.181 [0;32mI (53120) ARDUINO: X-axis acceleration-high: 4.635175 m/s²[0m
+  53.181 [0;32mI (53120) ARDUINO: Y-axis acceleration-high: 2.164358 m/s²[0m
+  53.181 [0;32mI (53120) ARDUINO: Z-axis acceleration-high: 16.682796 m/s²[0m
+  53.181 [0;32mI (53120) ARDUINO: X-axis gyro: -0.015623 rad/s[0m
+  53.181 [0;32mI (53120) ARDUINO: Y-axis gyro: 0.015644 rad/s[0m
+  53.181 [0;32mI (53121) ARDUINO: Z-axis gyro: 0.029713 rad/s[0m
+  53.181 [0;32mI (53121) ARDUINO: Altitude: 363.014099 m[0m
+  53.181 [0;32mI (53121) ARDUINO: Angle: 1.000000 °[0m
+  53.181 [0;32mI (53121) ARDUINO: [0m
+  54.201 [0;32mI (54122) ARDUINO: X-axis acceleration: 0.083318 m/s²[0m
+  54.201 [0;32mI (54122) ARDUINO: Y-axis acceleration: -0.165583 m/s²[0m
+  54.201 [0;32mI (54122) ARDUINO: Z-axis acceleration: 9.819866 m/s²[0m
+  54.201 [0;32mI (54123) ARDUINO: X-axis acceleration-high: 2.719813 m/s²[0m
+  54.201 [0;32mI (54123) ARDUINO: Y-axis acceleration-high: -11.243172 m/s²[0m
+  54.201 [0;32mI (54123) ARDUINO: Z-axis acceleration-high: 13.809754 m/s²[0m
+  54.201 [0;32mI (54123) ARDUINO: X-axis gyro: -0.000724 rad/s[0m
+  54.201 [0;32mI (54123) ARDUINO: Y-axis gyro: 0.009259 rad/s[0m
+  54.201 [0;32mI (54124) ARDUINO: Z-axis gyro: 0.024392 rad/s[0m
+  54.201 [0;32mI (54124) ARDUINO: Altitude: 362.916321 m[0m
+  54.201 [0;32mI (54124) ARDUINO: Angle: 0.000000 °[0m
+  54.201 [0;32mI (54124) ARDUINO: [0m
+  55.007 [0;32mI (55125) ARDUINO: X-axis acceleration: 0.116837 m/s²[0m
+  55.007 [0;32mI (55125) ARDUINO: Y-axis acceleration: -0.251774 m/s²[0m
+  55.007 [0;32mI (55126) ARDUINO: Z-axis acceleration: 9.872539 m/s²[0m
+  55.007 [0;32mI (55126) ARDUINO: X-axis acceleration-high: 0.804452 m/s²[0m
+  55.007 [0;32mI (55126) ARDUINO: Y-axis acceleration-high: -6.454768 m/s²[0m
+  55.007 [0;32mI (55126) ARDUINO: Z-axis acceleration-high: 10.936712 m/s²[0m
+  55.007 [0;32mI (55126) ARDUINO: X-axis gyro: -0.003916 rad/s[0m
+  55.007 [0;32mI (55127) ARDUINO: Y-axis gyro: -0.004576 rad/s[0m
+  55.007 [0;32mI (55127) ARDUINO: Z-axis gyro: -0.000085 rad/s[0m
+  55.007 [0;32mI (55127) ARDUINO: Altitude: 363.907166 m[0m
+  55.007 [0;32mI (55127) ARDUINO: Angle: 1.000000 °[0m
+  55.007 [0;32mI (55127) ARDUINO: [0m
+  56.021 [0;32mI (56128) ARDUINO: X-axis acceleration: 0.068953 m/s²[0m
+  56.021 [0;32mI (56128) ARDUINO: Y-axis acceleration: -0.151218 m/s²[0m
+  56.021 [0;32mI (56128) ARDUINO: Z-axis acceleration: 9.824655 m/s²[0m
+  56.021 [0;32mI (56129) ARDUINO: X-axis acceleration-high: 4.635175 m/s²[0m
+  56.021 [0;32mI (56129) ARDUINO: Y-axis acceleration-high: -1.666364 m/s²[0m
+  56.021 [0;32mI (56129) ARDUINO: Z-axis acceleration-high: 13.809754 m/s²[0m
+  56.021 [0;32mI (56129) ARDUINO: X-axis gyro: 0.005662 rad/s[0m
+  56.021 [0;32mI (56129) ARDUINO: Y-axis gyro: 0.003938 rad/s[0m
+  56.021 [0;32mI (56129) ARDUINO: Z-axis gyro: 0.031842 rad/s[0m
+  56.021 [0;32mI (56130) ARDUINO: Altitude: 363.679932 m[0m
+  56.021 [0;32mI (56130) ARDUINO: Angle: 0.000000 °[0m
+  56.021 [0;32mI (56130) ARDUINO: [0m
+  57.038 [0;32mI (57131) ARDUINO: X-axis acceleration: 0.068953 m/s²[0m
+  57.038 [0;32mI (57131) ARDUINO: Y-axis acceleration: -0.170371 m/s²[0m
+  57.038 [0;32mI (57131) ARDUINO: Z-axis acceleration: 9.858173 m/s²[0m
+  57.038 [0;32mI (57132) ARDUINO: X-axis acceleration-high: -1.110910 m/s²[0m
+  57.038 [0;32mI (57132) ARDUINO: Y-axis acceleration-high: -4.539407 m/s²[0m
+  57.038 [0;32mI (57132) ARDUINO: Z-axis acceleration-high: 8.063670 m/s²[0m
+  57.038 [0;32mI (57132) ARDUINO: X-axis gyro: 0.006726 rad/s[0m
+  57.038 [0;32mI (57132) ARDUINO: Y-axis gyro: -0.009897 rad/s[0m
+  57.038 [0;32mI (57133) ARDUINO: Z-axis gyro: 0.000979 rad/s[0m
+  57.038 [0;32mI (57133) ARDUINO: Altitude: 362.887268 m[0m
+  57.038 [0;32mI (57133) ARDUINO: Angle: 0.000000 °[0m
+  57.038 [0;32mI (57133) ARDUINO: [0m
+  57.448 D (57465) ARDUINO: xport write ok len=5 resp=0 cmd=0x10 rcnt=0xEA[0m
+  58.061 [0;32mI (58134) ARDUINO: X-axis acceleration: 0.083318 m/s²[0m
+  58.061 [0;32mI (58134) ARDUINO: Y-axis acceleration: -0.189525 m/s²[0m
+  58.061 [0;32mI (58135) ARDUINO: Z-axis acceleration: 9.843808 m/s²[0m
+  58.061 [0;32mI (58135) ARDUINO: X-axis acceleration-high: 3.677494 m/s²[0m
+  58.061 [0;32mI (58135) ARDUINO: Y-axis acceleration-high: -11.243172 m/s²[0m
+  58.061 [0;32mI (58135) ARDUINO: Z-axis acceleration-high: 10.936712 m/s²[0m
+  58.061 [0;32mI (58135) ARDUINO: X-axis gyro: 0.006726 rad/s[0m
+  58.061 [0;32mI (58135) ARDUINO: Y-axis gyro: -0.000319 rad/s[0m
+  58.061 [0;32mI (58136) ARDUINO: Z-axis gyro: -0.016049 rad/s[0m
+  58.061 [0;32mI (58136) ARDUINO: Altitude: 362.792145 m[0m
+  58.061 [0;32mI (58136) ARDUINO: Angle: 0.000000 °[0m
+  58.061 [0;32mI (58136) ARDUINO: [0m
+  59.083 [0;32mI (59137) ARDUINO: X-axis acceleration: 0.068953 m/s²[0m
+  59.083 [0;32mI (59137) ARDUINO: Y-axis acceleration: -0.189525 m/s²[0m
+  59.083 [0;32mI (59137) ARDUINO: Z-axis acceleration: 9.786347 m/s²[0m
+  59.083 [0;32mI (59138) ARDUINO: X-axis acceleration-high: 3.677494 m/s²[0m
+  59.083 [0;32mI (59138) ARDUINO: Y-axis acceleration-high: 0.248997 m/s²[0m
+  59.083 [0;32mI (59138) ARDUINO: Z-axis acceleration-high: 15.725116 m/s²[0m
+  59.083 [0;32mI (59138) ARDUINO: X-axis gyro: 0.018432 rad/s[0m
+  59.083 [0;32mI (59139) ARDUINO: Y-axis gyro: 0.005002 rad/s[0m
+  59.083 [0;32mI (59139) ARDUINO: Z-axis gyro: 0.009493 rad/s[0m
+  59.083 [0;32mI (59139) ARDUINO: Altitude: 363.302094 m[0m
+  59.083 [0;32mI (59139) ARDUINO: Angle: 0.000000 °[0m
+  59.083 [0;32mI (59139) ARDUINO: [0m
+  60.102 [0;32mI (60140) ARDUINO: X-axis acceleration: 0.068953 m/s²[0m
+  60.102 [0;32mI (60140) ARDUINO: Y-axis acceleration: -0.251774 m/s²[0m
+  60.102 [0;32mI (60140) ARDUINO: Z-axis acceleration: 9.752829 m/s²[0m
+  60.102 [0;32mI (60141) ARDUINO: X-axis acceleration-high: 0.804452 m/s²[0m
+  60.102 [0;32mI (60141) ARDUINO: Y-axis acceleration-high: -5.497087 m/s²[0m
+  60.102 [0;32mI (60141) ARDUINO: Z-axis acceleration-high: 16.682796 m/s²[0m
+  60.102 [0;32mI (60141) ARDUINO: X-axis gyro: -0.001788 rad/s[0m
+  60.102 [0;32mI (60141) ARDUINO: Y-axis gyro: -0.001383 rad/s[0m
+  60.102 [0;32mI (60142) ARDUINO: Z-axis gyro: -0.004342 rad/s[0m
+  60.102 [0;32mI (60142) ARDUINO: Altitude: 364.248016 m[0m
+  60.102 [0;32mI (60142) ARDUINO: Angle: 0.000000 °[0m
+  60.102 [0;32mI (60142) ARDUINO: [0m
+  61.115 [0;32mI (61143) ARDUINO: X-axis acceleration: 0.078530 m/s²[0m
+  61.115 [0;32mI (61143) ARDUINO: Y-axis acceleration: -0.304447 m/s²[0m
+  61.115 [0;32mI (61143) ARDUINO: Z-axis acceleration: 9.829443 m/s²[0m
+  61.115 [0;32mI (61144) ARDUINO: X-axis acceleration-high: 7.508217 m/s²[0m
+  61.115 [0;32mI (61144) ARDUINO: Y-axis acceleration-high: -1.666364 m/s²[0m
+  61.115 [0;32mI (61144) ARDUINO: Z-axis acceleration-high: 7.105989 m/s²[0m
+  61.115 [0;32mI (61144) ARDUINO: X-axis gyro: 0.004597 rad/s[0m
+  61.115 [0;32mI (61144) ARDUINO: Y-axis gyro: 0.001809 rad/s[0m
+  61.115 [0;32mI (61144) ARDUINO: Z-axis gyro: 0.012686 rad/s[0m
+  61.115 [0;32mI (61146) ARDUINO: Altitude: 362.501495 m[0m
+  61.115 [0;32mI (61146) ARDUINO: Angle: 0.000000 °[0m
+  61.115 [0;32mI (61147) ARDUINO: [0m
+  62.127 [0;32mI (62149) ARDUINO: X-axis acceleration: 0.116837 m/s²[0m
+  62.127 [0;32mI (62149) ARDUINO: Y-axis acceleration: -0.304447 m/s²[0m
+  62.127 [0;32mI (62149) ARDUINO: Z-axis acceleration: 9.829443 m/s²[0m
+  62.127 [0;32mI (62150) ARDUINO: X-axis acceleration-high: -1.110910 m/s²[0m
+  62.127 [0;32mI (62150) ARDUINO: Y-axis acceleration-high: 2.164358 m/s²[0m
+  62.127 [0;32mI (62150) ARDUINO: Z-axis acceleration-high: 10.936712 m/s²[0m
+  62.127 [0;32mI (62150) ARDUINO: X-axis gyro: -0.001788 rad/s[0m
+  62.127 [0;32mI (62150) ARDUINO: Y-axis gyro: 0.009259 rad/s[0m
+  62.127 [0;32mI (62151) ARDUINO: Z-axis gyro: 0.006300 rad/s[0m
+  62.127 [0;32mI (62151) ARDUINO: Altitude: 362.823853 m[0m
+  62.127 [0;32mI (62151) ARDUINO: Angle: 1.000000 °[0m
+  62.127 [0;32mI (62151) ARDUINO: [0m
+  63.149 [0;32mI (63152) ARDUINO: X-axis acceleration: 0.097683 m/s²[0m
+  63.149 [0;32mI (63152) ARDUINO: Y-axis acceleration: -0.242197 m/s²[0m
+  63.149 [0;32mI (63152) ARDUINO: Z-axis acceleration: 9.786347 m/s²[0m
+  63.149 [0;32mI (63153) ARDUINO: X-axis acceleration-high: 6.550536 m/s²[0m
+  63.149 [0;32mI (63153) ARDUINO: Y-axis acceleration-high: 3.122039 m/s²[0m
+  63.149 [0;32mI (63153) ARDUINO: Z-axis acceleration-high: 15.725116 m/s²[0m
+  63.149 [0;32mI (63153) ARDUINO: X-axis gyro: -0.002852 rad/s[0m
+  63.149 [0;32mI (63153) ARDUINO: Y-axis gyro: 0.009259 rad/s[0m
+  63.149 [0;32mI (63154) ARDUINO: Z-axis gyro: -0.012856 rad/s[0m
+  63.149 [0;32mI (63154) ARDUINO: Altitude: 362.792145 m[0m
+  63.149 [0;32mI (63154) ARDUINO: Angle: 1.000000 °[0m
+  63.149 [0;32mI (63154) ARDUINO: [0m
+  64.171 [0;32mI (64155) ARDUINO: X-axis acceleration: 0.083318 m/s²[0m
+  64.171 [0;32mI (64155) ARDUINO: Y-axis acceleration: -0.246986 m/s²[0m
+  64.171 [0;32mI (64156) ARDUINO: Z-axis acceleration: 9.829443 m/s²[0m
+  64.171 [0;32mI (64156) ARDUINO: X-axis acceleration-high: -3.026271 m/s²[0m
+  64.171 [0;32mI (64156) ARDUINO: Y-axis acceleration-high: 6.952762 m/s²[0m
+  64.171 [0;32mI (64156) ARDUINO: Z-axis acceleration-high: 16.682796 m/s²[0m
+  64.171 [0;32mI (64156) ARDUINO: X-axis gyro: 0.004597 rad/s[0m
+  64.171 [0;32mI (64157) ARDUINO: Y-axis gyro: 0.002873 rad/s[0m
+  64.171 [0;32mI (64157) ARDUINO: Z-axis gyro: -0.000085 rad/s[0m
+  64.171 [0;32mI (64157) ARDUINO: Altitude: 362.974457 m[0m
+  64.171 [0;32mI (64157) ARDUINO: Angle: 0.000000 °[0m
+  64.171 [0;32mI (64157) ARDUINO: [0m
+  65.191 [0;32mI (65158) ARDUINO: X-axis acceleration: 0.045011 m/s²[0m
+  65.191 [0;32mI (65158) ARDUINO: Y-axis acceleration: -0.208679 m/s²[0m
+  65.191 [0;32mI (65158) ARDUINO: Z-axis acceleration: 9.858173 m/s²[0m
+  65.191 [0;32mI (65159) ARDUINO: X-axis acceleration-high: 16.127342 m/s²[0m
+  65.191 [0;32mI (65159) ARDUINO: Y-axis acceleration-high: -1.666364 m/s²[0m
+  65.191 [0;32mI (65159) ARDUINO: Z-axis acceleration-high: 13.809754 m/s²[0m
+  65.191 [0;32mI (65159) ARDUINO: X-axis gyro: 0.001405 rad/s[0m
+  65.191 [0;32mI (65159) ARDUINO: Y-axis gyro: 0.007130 rad/s[0m
+  65.191 [0;32mI (65160) ARDUINO: Z-axis gyro: 0.000979 rad/s[0m
+  65.191 [0;32mI (65160) ARDUINO: Altitude: 362.802704 m[0m
+  65.191 [0;32mI (65160) ARDUINO: Angle: 0.000000 °[0m
+  65.191 [0;32mI (65160) ARDUINO: [0m
+  66.203 [0;32mI (66161) ARDUINO: X-axis acceleration: 0.006704 m/s²[0m
+  66.203 [0;32mI (66161) ARDUINO: Y-axis acceleration: -0.294870 m/s²[0m
+  66.203 [0;32mI (66161) ARDUINO: Z-axis acceleration: 9.867750 m/s²[0m
+  66.203 [0;32mI (66162) ARDUINO: X-axis acceleration-high: 0.804452 m/s²[0m
+  66.203 [0;32mI (66162) ARDUINO: Y-axis acceleration-high: 4.079720 m/s²[0m
+  66.203 [0;32mI (66162) ARDUINO: Z-axis acceleration-high: 22.428881 m/s²[0m
+  66.203 [0;32mI (66162) ARDUINO: X-axis gyro: 0.024818 rad/s[0m
+  66.203 [0;32mI (66162) ARDUINO: Y-axis gyro: 0.008195 rad/s[0m
+  66.203 [0;32mI (66163) ARDUINO: Z-axis gyro: 0.028649 rad/s[0m
+  66.203 [0;32mI (66163) ARDUINO: Altitude: 362.076080 m[0m
+  66.203 [0;32mI (66163) ARDUINO: Angle: 0.000000 °[0m
+  66.203 [0;32mI (66163) ARDUINO: [0m
+  67.215 [0;32mI (67164) ARDUINO: X-axis acceleration: 0.088107 m/s²[0m
+  67.215 [0;32mI (67164) ARDUINO: Y-axis acceleration: -0.132064 m/s²[0m
+  67.215 [0;32mI (67165) ARDUINO: Z-axis acceleration: 9.805501 m/s²[0m
+  67.215 [0;32mI (67165) ARDUINO: X-axis acceleration-high: 0.804452 m/s²[0m
+  67.215 [0;32mI (67165) ARDUINO: Y-axis acceleration-high: -0.708684 m/s²[0m
+  67.215 [0;32mI (67165) ARDUINO: Z-axis acceleration-high: 14.767435 m/s²[0m
+  67.215 [0;32mI (67165) ARDUINO: X-axis gyro: 0.019497 rad/s[0m
+  67.215 [0;32mI (67165) ARDUINO: Y-axis gyro: 0.000745 rad/s[0m
+  67.215 [0;32mI (67166) ARDUINO: Z-axis gyro: 0.004172 rad/s[0m
+  67.215 [0;32mI (67166) ARDUINO: Altitude: 362.387878 m[0m
+  67.215 [0;32mI (67166) ARDUINO: Angle: 1.000000 °[0m
+  67.215 [0;32mI (67166) ARDUINO: [0m
+  67.419 D (67514) ARDUINO: xport write ok len=5 resp=0 cmd=0x10 rcnt=0xE9[0m
+  68.230 [0;32mI (68167) ARDUINO: X-axis acceleration: 0.097683 m/s²[0m
+  68.230 [0;32mI (68167) ARDUINO: Y-axis acceleration: -0.227832 m/s²[0m
+  68.230 [0;32mI (68167) ARDUINO: Z-axis acceleration: 9.906057 m/s²[0m
+  68.230 [0;32mI (68168) ARDUINO: X-axis acceleration-high: 5.592855 m/s²[0m
+  68.230 [0;32mI (68168) ARDUINO: Y-axis acceleration-high: -3.581726 m/s²[0m
+  68.230 [0;32mI (68168) ARDUINO: Z-axis acceleration-high: 19.555840 m/s²[0m
+  68.230 [0;32mI (68168) ARDUINO: X-axis gyro: 0.016304 rad/s[0m
+  68.230 [0;32mI (68169) ARDUINO: Y-axis gyro: 0.010323 rad/s[0m
+  68.230 [0;32mI (68169) ARDUINO: Z-axis gyro: 0.021199 rad/s[0m
+  68.230 [0;32mI (68169) ARDUINO: Altitude: 362.881958 m[0m
+  68.230 [0;32mI (68169) ARDUINO: Angle: 1.000000 °[0m
+  68.230 [0;32mI (68169) ARDUINO: [0m
+  69.045 [0;32mI (69170) ARDUINO: X-axis acceleration: 0.097683 m/s²[0m
+  69.250 [0;32mI (69170) ARDUINO: Y-axis acceleration: -0.223044 m/s²[0m
+  69.250 [0;32mI (69170) ARDUINO: Z-axis acceleration: 9.839020 m/s²[0m
+  69.250 [0;32mI (69171) ARDUINO: X-axis acceleration-high: -3.983952 m/s²[0m
+  69.250 [0;32mI (69171) ARDUINO: Y-axis acceleration-high: 0.248997 m/s²[0m
+  69.250 [0;32mI (69171) ARDUINO: Z-axis acceleration-high: 1.359905 m/s²[0m
+  69.250 [0;32mI (69171) ARDUINO: X-axis gyro: 0.015240 rad/s[0m
+  69.250 [0;32mI (69171) ARDUINO: Y-axis gyro: 0.003938 rad/s[0m
+  69.250 [0;32mI (69172) ARDUINO: Z-axis gyro: -0.004342 rad/s[0m
+  69.250 [0;32mI (69172) ARDUINO: Altitude: 363.590088 m[0m
+  69.250 [0;32mI (69172) ARDUINO: Angle: 1.000000 °[0m
+  69.250 [0;32mI (69172) ARDUINO: [0m
+  70.056 [0;32mI (70173) ARDUINO: X-axis acceleration: 0.068953 m/s²[0m
+  70.056 [0;32mI (70173) ARDUINO: Y-axis acceleration: -0.251774 m/s²[0m
+  70.056 [0;32mI (70173) ARDUINO: Z-axis acceleration: 9.839020 m/s²[0m
+  70.056 [0;32mI (70174) ARDUINO: X-axis acceleration-high: -5.899313 m/s²[0m
+  70.056 [0;32mI (70174) ARDUINO: Y-axis acceleration-high: -1.666364 m/s²[0m
+  70.056 [0;32mI (70174) ARDUINO: Z-axis acceleration-high: 16.682796 m/s²[0m
+  70.056 [0;32mI (70174) ARDUINO: X-axis gyro: 0.016304 rad/s[0m
+  70.056 [0;32mI (70174) ARDUINO: Y-axis gyro: -0.009897 rad/s[0m
+  70.056 [0;32mI (70175) ARDUINO: Z-axis gyro: 0.004172 rad/s[0m
+  70.056 [0;32mI (70175) ARDUINO: Altitude: 362.818542 m[0m
+  70.056 [0;32mI (70175) ARDUINO: Angle: 0.000000 °[0m
+  70.056 [0;32mI (70175) ARDUINO: [0m
+  71.071 [0;32mI (71176) ARDUINO: X-axis acceleration: 0.169509 m/s²[0m
+  71.071 [0;32mI (71176) ARDUINO: Y-axis acceleration: -0.208679 m/s²[0m
+  71.071 [0;32mI (71177) ARDUINO: Z-axis acceleration: 9.906057 m/s²[0m
+  71.071 [0;32mI (71177) ARDUINO: X-axis acceleration-high: 7.508217 m/s²[0m
+  71.071 [0;32mI (71177) ARDUINO: Y-axis acceleration-high: -1.666364 m/s²[0m
+  71.071 [0;32mI (71177) ARDUINO: Z-axis acceleration-high: 9.979032 m/s²[0m
+  71.071 [0;32mI (71177) ARDUINO: X-axis gyro: 0.002469 rad/s[0m
+  71.071 [0;32mI (71177) ARDUINO: Y-axis gyro: -0.013090 rad/s[0m
+  71.071 [0;32mI (71178) ARDUINO: Z-axis gyro: 0.004172 rad/s[0m
+  71.071 [0;32mI (71178) ARDUINO: Altitude: 362.620392 m[0m
+  71.071 [0;32mI (71178) ARDUINO: Angle: 1.000000 °[0m
+  71.071 [0;32mI (71178) ARDUINO: [0m
+  72.092 [0;32mI (72179) ARDUINO: X-axis acceleration: 0.092895 m/s²[0m
+  72.092 [0;32mI (72179) ARDUINO: Y-axis acceleration: -0.266139 m/s²[0m
+  72.092 [0;32mI (72180) ARDUINO: Z-axis acceleration: 9.858173 m/s²[0m
+  72.092 [0;32mI (72180) ARDUINO: X-axis acceleration-high: -0.153229 m/s²[0m
+  72.092 [0;32mI (72180) ARDUINO: Y-axis acceleration-high: -4.539407 m/s²[0m
+  72.092 [0;32mI (72180) ARDUINO: Z-axis acceleration-high: 19.555840 m/s²[0m
+  72.092 [0;32mI (72180) ARDUINO: X-axis gyro: 0.007790 rad/s[0m
+  72.092 [0;32mI (72181) ARDUINO: Y-axis gyro: -0.000319 rad/s[0m
+  72.092 [0;32mI (72181) ARDUINO: Z-axis gyro: 0.006300 rad/s[0m
+  72.092 [0;32mI (72181) ARDUINO: Altitude: 363.064301 m[0m
+  72.092 [0;32mI (72181) ARDUINO: Angle: 1.000000 °[0m
+  72.092 [0;32mI (72181) ARDUINO: [0m
+  73.117 [0;32mI (73182) ARDUINO: X-axis acceleration: 0.083318 m/s²[0m
+  73.117 [0;32mI (73182) ARDUINO: Y-axis acceleration: -0.199102 m/s²[0m
+  73.117 [0;32mI (73183) ARDUINO: Z-axis acceleration: 9.867750 m/s²[0m
+  73.117 [0;32mI (73183) ARDUINO: X-axis acceleration-high: 0.804452 m/s²[0m
+  73.117 [0;32mI (73183) ARDUINO: Y-axis acceleration-high: 0.248997 m/s²[0m
+  73.117 [0;32mI (73183) ARDUINO: Z-axis acceleration-high: 16.682796 m/s²[0m
+  73.117 [0;32mI (73183) ARDUINO: X-axis gyro: -0.000724 rad/s[0m
+  73.117 [0;32mI (73183) ARDUINO: Y-axis gyro: -0.001383 rad/s[0m
+  73.117 [0;32mI (73184) ARDUINO: Z-axis gyro: -0.012856 rad/s[0m
+  73.117 [0;32mI (73184) ARDUINO: Altitude: 363.352295 m[0m
+  73.117 [0;32mI (73184) ARDUINO: Angle: 0.000000 °[0m
+  73.117 [0;32mI (73184) ARDUINO: [0m
+  74.132 [0;32mI (74185) ARDUINO: X-axis acceleration: 0.092895 m/s²[0m
+  74.132 [0;32mI (74185) ARDUINO: Y-axis acceleration: -0.227832 m/s²[0m
+  74.132 [0;32mI (74185) ARDUINO: Z-axis acceleration: 9.867750 m/s²[0m
+  74.132 [0;32mI (74186) ARDUINO: X-axis acceleration-high: 0.804452 m/s²[0m
+  74.132 [0;32mI (74186) ARDUINO: Y-axis acceleration-high: -0.708684 m/s²[0m
+  74.132 [0;32mI (74186) ARDUINO: Z-axis acceleration-high: 19.555840 m/s²[0m
+  74.132 [0;32mI (74186) ARDUINO: X-axis gyro: 0.013111 rad/s[0m
+  74.132 [0;32mI (74186) ARDUINO: Y-axis gyro: -0.006705 rad/s[0m
+  74.132 [0;32mI (74187) ARDUINO: Z-axis gyro: 0.024392 rad/s[0m
+  74.132 [0;32mI (74187) ARDUINO: Altitude: 363.138275 m[0m
+  74.132 [0;32mI (74187) ARDUINO: Angle: 1.000000 °[0m
+  74.132 [0;32mI (74187) ARDUINO: [0m
+  75.153 [0;32mI (75188) ARDUINO: X-axis acceleration: 0.006704 m/s²[0m
+  75.153 [0;32mI (75188) ARDUINO: Y-axis acceleration: -0.280505 m/s²[0m
+  75.153 [0;32mI (75189) ARDUINO: Z-axis acceleration: 9.853385 m/s²[0m
+  75.153 [0;32mI (75189) ARDUINO: X-axis acceleration-high: 6.550536 m/s²[0m
+  75.153 [0;32mI (75189) ARDUINO: Y-axis acceleration-high: -0.708684 m/s²[0m
+  75.153 [0;32mI (75189) ARDUINO: Z-axis acceleration-high: 14.767435 m/s²[0m
+  75.153 [0;32mI (75190) ARDUINO: X-axis gyro: 0.009919 rad/s[0m
+  75.153 [0;32mI (75190) ARDUINO: Y-axis gyro: 0.022029 rad/s[0m
+  75.153 [0;32mI (75190) ARDUINO: Z-axis gyro: -0.008599 rad/s[0m
+  75.153 [0;32mI (75190) ARDUINO: Altitude: 363.563690 m[0m
+  75.153 [0;32mI (75190) ARDUINO: Angle: 0.000000 °[0m
+  75.153 [0;32mI (75190) ARDUINO: [0m
+  76.172 [0;32mI (76191) ARDUINO: X-axis acceleration: 0.083318 m/s²[0m
+  76.172 [0;32mI (76191) ARDUINO: Y-axis acceleration: -0.218255 m/s²[0m
+  76.172 [0;32mI (76191) ARDUINO: Z-axis acceleration: 9.810289 m/s²[0m
+  76.172 [0;32mI (76192) ARDUINO: X-axis acceleration-high: -1.110910 m/s²[0m
+  76.172 [0;32mI (76192) ARDUINO: Y-axis acceleration-high: -1.666364 m/s²[0m
+  76.172 [0;32mI (76192) ARDUINO: Z-axis acceleration-high: 13.809754 m/s²[0m
+  76.172 [0;32mI (76192) ARDUINO: X-axis gyro: 0.004597 rad/s[0m
+  76.172 [0;32mI (76192) ARDUINO: Y-axis gyro: 0.014580 rad/s[0m
+  76.172 [0;32mI (76193) ARDUINO: Z-axis gyro: 0.009493 rad/s[0m
+  76.172 [0;32mI (76193) ARDUINO: Altitude: 362.704926 m[0m
+  76.172 [0;32mI (76193) ARDUINO: Angle: 0.000000 °[0m
+  76.172 [0;32mI (76193) ARDUINO: [0m
+  77.191 [0;32mI (77194) ARDUINO: X-axis acceleration: 0.116837 m/s²[0m
+  77.191 [0;32mI (77194) ARDUINO: Y-axis acceleration: -0.213467 m/s²[0m
+  77.191 [0;32mI (77194) ARDUINO: Z-axis acceleration: 9.843808 m/s²[0m
+  77.191 [0;32mI (77195) ARDUINO: X-axis acceleration-high: -1.110910 m/s²[0m
+  77.191 [0;32mI (77195) ARDUINO: Y-axis acceleration-high: -1.666364 m/s²[0m
+  77.191 [0;32mI (77195) ARDUINO: Z-axis acceleration-high: 13.809754 m/s²[0m
+  77.191 [0;32mI (77195) ARDUINO: X-axis gyro: 0.009919 rad/s[0m
+  77.191 [0;32mI (77195) ARDUINO: Y-axis gyro: 0.000745 rad/s[0m
+  77.191 [0;32mI (77195) ARDUINO: Z-axis gyro: 0.043548 rad/s[0m
+  77.191 [0;32mI (77196) ARDUINO: Altitude: 362.755127 m[0m
+  77.191 [0;32mI (77196) ARDUINO: Angle: 1.000000 °[0m
+  77.191 [0;32mI (77196) ARDUINO: [0m
+  77.596 D (77583) ARDUINO: xport write ok len=5 resp=0 cmd=0x10 rcnt=0xE8[0m
+  78.207 [0;32mI (78197) ARDUINO: X-axis acceleration: 0.068953 m/s²[0m
+  78.207 [0;32mI (78197) ARDUINO: Y-axis acceleration: -0.165583 m/s²[0m
+  78.207 [0;32mI (78197) ARDUINO: Z-axis acceleration: 9.795924 m/s²[0m
+  78.207 [0;32mI (78198) ARDUINO: X-axis acceleration-high: 0.804452 m/s²[0m
+  78.207 [0;32mI (78198) ARDUINO: Y-axis acceleration-high: -6.454768 m/s²[0m
+  78.207 [0;32mI (78198) ARDUINO: Z-axis acceleration-high: 19.555840 m/s²[0m
+  78.207 [0;32mI (78198) ARDUINO: X-axis gyro: 0.003533 rad/s[0m
+  78.207 [0;32mI (78198) ARDUINO: Y-axis gyro: -0.001383 rad/s[0m
+  78.207 [0;32mI (78199) ARDUINO: Z-axis gyro: -0.019241 rad/s[0m
+  78.207 [0;32mI (78199) ARDUINO: Altitude: 362.961243 m[0m
+  78.207 [0;32mI (78199) ARDUINO: Angle: 0.000000 °[0m
+  78.207 [0;32mI (78199) ARDUINO: [0m
+  79.227 [0;32mI (79200) ARDUINO: X-axis acceleration: 0.097683 m/s²[0m
+  79.227 [0;32mI (79200) ARDUINO: Y-axis acceleration: -0.290081 m/s²[0m
+  79.227 [0;32mI (79201) ARDUINO: Z-axis acceleration: 9.795924 m/s²[0m
+  79.227 [0;32mI (79201) ARDUINO: X-axis acceleration-high: 7.508217 m/s²[0m
+  79.227 [0;32mI (79201) ARDUINO: Y-axis acceleration-high: 3.122039 m/s²[0m
+  79.227 [0;32mI (79201) ARDUINO: Z-axis acceleration-high: 11.894393 m/s²[0m
+  79.227 [0;32mI (79201) ARDUINO: X-axis gyro: 0.013111 rad/s[0m
+  79.227 [0;32mI (79202) ARDUINO: Y-axis gyro: -0.006705 rad/s[0m
+  79.227 [0;32mI (79202) ARDUINO: Z-axis gyro: 0.007364 rad/s[0m
+  79.227 [0;32mI (79202) ARDUINO: Altitude: 362.876678 m[0m
+  79.227 [0;32mI (79202) ARDUINO: Angle: 1.000000 °[0m
+  79.227 [0;32mI (79202) ARDUINO: [0m
+  80.250 [0;32mI (80203) ARDUINO: X-axis acceleration: 0.030646 m/s²[0m
+  80.250 [0;32mI (80203) ARDUINO: Y-axis acceleration: -0.194313 m/s²[0m
+  80.250 [0;32mI (80203) ARDUINO: Z-axis acceleration: 9.805501 m/s²[0m
+  80.250 [0;32mI (80204) ARDUINO: X-axis acceleration-high: 5.592855 m/s²[0m
+  80.250 [0;32mI (80204) ARDUINO: Y-axis acceleration-high: -10.285491 m/s²[0m
+  80.250 [0;32mI (80204) ARDUINO: Z-axis acceleration-high: 14.767435 m/s²[0m
+  80.250 [0;32mI (80204) ARDUINO: X-axis gyro: 0.002469 rad/s[0m
+  80.250 [0;32mI (80204) ARDUINO: Y-axis gyro: -0.010962 rad/s[0m
+  80.250 [0;32mI (80205) ARDUINO: Z-axis gyro: 0.003108 rad/s[0m
+  80.250 [0;32mI (80205) ARDUINO: Altitude: 363.730133 m[0m
+  80.250 [0;32mI (80205) ARDUINO: Angle: 0.000000 °[0m
+  80.250 [0;32mI (80205) ARDUINO: [0m
+  81.272 [0;32mI (81206) ARDUINO: X-axis acceleration: 0.121625 m/s²[0m
+  81.272 [0;32mI (81206) ARDUINO: Y-axis acceleration: -0.203890 m/s²[0m
+  81.272 [0;32mI (81206) ARDUINO: Z-axis acceleration: 9.795924 m/s²[0m
+  81.272 [0;32mI (81207) ARDUINO: X-axis acceleration-high: 0.804452 m/s²[0m
+  81.272 [0;32mI (81207) ARDUINO: Y-axis acceleration-high: -1.666364 m/s²[0m
+  81.272 [0;32mI (81207) ARDUINO: Z-axis acceleration-high: 18.598158 m/s²[0m
+  81.272 [0;32mI (81207) ARDUINO: X-axis gyro: -0.002852 rad/s[0m
+  81.272 [0;32mI (81207) ARDUINO: Y-axis gyro: -0.003512 rad/s[0m
+  81.272 [0;32mI (81208) ARDUINO: Z-axis gyro: 0.032906 rad/s[0m
+  81.272 [0;32mI (81208) ARDUINO: Altitude: 362.977081 m[0m
+  81.272 [0;32mI (81208) ARDUINO: Angle: 1.000000 °[0m
+  81.272 [0;32mI (81208) ARDUINO: [0m
+  82.088 [0;32mI (82209) ARDUINO: X-axis acceleration: 0.121625 m/s²[0m
+  82.088 [0;32mI (82209) ARDUINO: Y-axis acceleration: -0.136853 m/s²[0m
+  82.088 [0;32mI (82210) ARDUINO: Z-axis acceleration: 9.886904 m/s²[0m
+  82.088 [0;32mI (82210) ARDUINO: X-axis acceleration-high: -3.026271 m/s²[0m
+  82.088 [0;32mI (82210) ARDUINO: Y-axis acceleration-high: -5.497087 m/s²[0m
+  82.088 [0;32mI (82210) ARDUINO: Z-axis acceleration-high: 20.513519 m/s²[0m
+  82.088 [0;32mI (82210) ARDUINO: X-axis gyro: 0.006726 rad/s[0m
+  82.088 [0;32mI (82210) ARDUINO: Y-axis gyro: 0.000745 rad/s[0m
+  82.088 [0;32mI (82211) ARDUINO: Z-axis gyro: -0.019241 rad/s[0m
+  82.088 [0;32mI (82211) ARDUINO: Altitude: 363.407776 m[0m
+  82.088 [0;32mI (82211) ARDUINO: Angle: 1.000000 °[0m
+  82.088 [0;32mI (82211) ARDUINO: [0m
+  83.110 [0;32mI (83212) ARDUINO: X-axis acceleration: 0.116837 m/s²[0m
+  83.110 [0;32mI (83212) ARDUINO: Y-axis acceleration: -0.246986 m/s²[0m
+  83.110 [0;32mI (83212) ARDUINO: Z-axis acceleration: 9.834231 m/s²[0m
+  83.110 [0;32mI (83213) ARDUINO: X-axis acceleration-high: 14.211982 m/s²[0m
+  83.110 [0;32mI (83213) ARDUINO: Y-axis acceleration-high: -6.454768 m/s²[0m
+  83.110 [0;32mI (83213) ARDUINO: Z-axis acceleration-high: 15.725116 m/s²[0m
+  83.110 [0;32mI (83213) ARDUINO: X-axis gyro: -0.007109 rad/s[0m
+  83.110 [0;32mI (83213) ARDUINO: Y-axis gyro: -0.004576 rad/s[0m
+  83.110 [0;32mI (83214) ARDUINO: Z-axis gyro: -0.018177 rad/s[0m
+  83.110 [0;32mI (83214) ARDUINO: Altitude: 363.629730 m[0m
+  83.110 [0;32mI (83214) ARDUINO: Angle: 1.000000 °[0m
+  83.110 [0;32mI (83214) ARDUINO: [0m
+  84.127 [0;32mI (84215) ARDUINO: X-axis acceleration: 0.131202 m/s²[0m
+  84.127 [0;32mI (84215) ARDUINO: Y-axis acceleration: -0.127276 m/s²[0m
+  84.127 [0;32mI (84216) ARDUINO: Z-axis acceleration: 9.781559 m/s²[0m
+  84.127 [0;32mI (84216) ARDUINO: X-axis acceleration-high: 4.635175 m/s²[0m
+  84.127 [0;32mI (84216) ARDUINO: Y-axis acceleration-high: -1.666364 m/s²[0m
+  84.127 [0;32mI (84216) ARDUINO: Z-axis acceleration-high: 10.936712 m/s²[0m
+  84.127 [0;32mI (84216) ARDUINO: X-axis gyro: -0.001788 rad/s[0m
+  84.127 [0;32mI (84216) ARDUINO: Y-axis gyro: -0.001383 rad/s[0m
+  84.127 [0;32mI (84217) ARDUINO: Z-axis gyro: 0.018007 rad/s[0m
+  84.127 [0;32mI (84217) ARDUINO: Altitude: 363.265106 m[0m
+  84.127 [0;32mI (84217) ARDUINO: Angle: 1.000000 °[0m
+  84.127 [0;32mI (84217) ARDUINO: [0m
+  85.144 [0;32mI (85218) ARDUINO: X-axis acceleration: 0.121625 m/s²[0m
+  85.144 [0;32mI (85218) ARDUINO: Y-axis acceleration: -0.218255 m/s²[0m
+  85.144 [0;32mI (85218) ARDUINO: Z-axis acceleration: 9.886904 m/s²[0m
+  85.144 [0;32mI (85219) ARDUINO: X-axis acceleration-high: 0.804452 m/s²[0m
+  85.144 [0;32mI (85219) ARDUINO: Y-axis acceleration-high: 0.248997 m/s²[0m
+  85.144 [0;32mI (85219) ARDUINO: Z-axis acceleration-high: 21.471199 m/s²[0m
+  85.144 [0;32mI (85219) ARDUINO: X-axis gyro: 0.007790 rad/s[0m
+  85.144 [0;32mI (85219) ARDUINO: Y-axis gyro: 0.012451 rad/s[0m
+  85.144 [0;32mI (85220) ARDUINO: Z-axis gyro: 0.019071 rad/s[0m
+  85.144 [0;32mI (85220) ARDUINO: Altitude: 363.278320 m[0m
+  85.144 [0;32mI (85220) ARDUINO: Angle: 1.000000 °[0m
+  85.144 [0;32mI (85220) ARDUINO: [0m
+  86.160 [0;32mI (86221) ARDUINO: X-axis acceleration: 0.164721 m/s²[0m
+  86.160 [0;32mI (86221) ARDUINO: Y-axis acceleration: -0.251774 m/s²[0m
+  86.160 [0;32mI (86222) ARDUINO: Z-axis acceleration: 9.839020 m/s²[0m
+  86.160 [0;32mI (86222) ARDUINO: X-axis acceleration-high: -0.153229 m/s²[0m
+  86.160 [0;32mI (86222) ARDUINO: Y-axis acceleration-high: 6.952762 m/s²[0m
+  86.160 [0;32mI (86222) ARDUINO: Z-axis acceleration-high: 15.725116 m/s²[0m
+  86.160 [0;32mI (86222) ARDUINO: X-axis gyro: -0.009237 rad/s[0m
+  86.160 [0;32mI (86223) ARDUINO: Y-axis gyro: 0.000745 rad/s[0m
+  86.160 [0;32mI (86223) ARDUINO: Z-axis gyro: -0.033076 rad/s[0m
+  86.160 [0;32mI (86223) ARDUINO: Altitude: 363.214905 m[0m
+  86.160 [0;32mI (86223) ARDUINO: Angle: 1.000000 °[0m
+  86.160 [0;32mI (86223) ARDUINO: [0m
+  87.175 D (87118) ARDUINO: xport write ok len=11 resp=0 cmd=0x19 rcnt=0xE7[0m
+  87.175 [0;32mI (87137) ARDUINO: close[0m
+  87.175 [0;32mI (87167) ARDUINO: disconnect addr=ec:f6:4c:eb:4d:53[0m
+  87.175 [0;33mW (87175) Timer: Timer not stopped[0m

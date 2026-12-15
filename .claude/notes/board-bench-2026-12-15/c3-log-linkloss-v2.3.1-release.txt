@@ -1,0 +1,10 @@
+   0.205 ESP-ROM:esp32c3-api1-20210207
+   0.205 Build:Feb  7 2021
+   0.205 rst:0x15 (USB_UART_CHIP_RESET),boot:0xd (SPI_FAST_FLASH_BOOT)
+   0.205 Saved PC:0x42024cf2
+   0.205 SPIWP:0xee
+   0.205 mode:DIO, clock div:1
+   0.205 load:0x3fcd5830,len:0x108c
+   0.205 load:0x403cbf10,len:0xba0
+   0.205 load:0x403ce710,len:0x2f80
+   0.205 entry 0x403cbf10

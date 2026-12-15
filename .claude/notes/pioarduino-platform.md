@@ -40,9 +40,25 @@ The pioarduino row is from `~/.platformio`. The same tree in `~/.platformio-pioa
 - **Python**: Homebrew PlatformIO 6.2.0 runs on Python 3.14; the platform builds in its own `~/.platformio/penv` (Python 3.14.10, esptool 5.6.0).
 - `pio check -e check_medium_or_high_defects`: 5 high (four are cppcheck failing to expand `ARDUINOJSON_BEGIN_PUBLIC_NAMESPACE` in ArduinoJson's `preprocessor.hpp`, one is `src/main.cpp:12`, the `#error` guard, because cppcheck has no `sdkconfig.h`; the 2026-12-03 note below counted 5 high on both platforms). `pio check -e release --skip-packages --severity=low`: no defects.
 
+## Board bench (2026-12-15)
+
+Board A (GoGo 7F, HID `206EF1B46320`; its S3 on GoGo 7 `feature/pioarduino-61.04.00` debug, then release), its C3 (`48:F6:EE:27:FF:E4`) on the Mac's USB through a USB-A hub, the GDX-ACC `0H4008J2` on slot 0. The 2026-12-04 scripts, copied unchanged into `board-bench-2026-12-15/`, flashing with Homebrew esptool 5.7.0. Each run flashes the C3, connects slot 0 from the GoGo and streams; the link-loss runs cue the owner to switch the sensor off 15 s after the connect and on 25 s later.
+
+| Run | Connect | Values reports | Gap min / median / max |
+|---|---|---|---|
+| v2.3.1 (official 9.0.0) release | 7.0 s | 60 in 59.0 s | 0.80 / 1.05 / 1.08 s |
+| this image, release | 7.0 s | 61 in 59.8 s | 0.80 / 1.05 / 1.08 s |
+| this image, debug | 6.98 s | 61 in 59.8 s | 0.80 / 1.05 / 1.08 s |
+| link loss, v2.3.1 release | 6.97 s; back 22.3 s after the drop | 107 in 129.6 s | max 24.83 s (the sensor off) |
+| link loss, this image, debug | 6.95 s; back 21.4 s after the drop | 107 in 128.9 s | max 24.06 s (the sensor off) |
+
+- The debug image's first BLE init runs clean (`BLE init done, setMTU(247) -> ok`), no panic in either debug run.
+- Link loss on this image logs the same sequence as the 2026-12-04 official run: `BLE link lost, slot freed, reconnecting in the background`, two `scan complete, no match` retries at 2 s and 4 s back-off while the sensor is off, then `NimBLEClient connected` and MTU 247, with no host command.
+- The two link-loss runs use different envs (release for v2.3.1, debug here for the log), so they compare the reconnect, not the timing to the millisecond.
+
 ## Untested
 
-- A board bench of this image: connect to the GDX-ACC sensor, streaming, the link-loss run (switching the sensor off and on), the first BLE init with the debug image (the `fclose` panic, now fixed by `freopen`, was only reproduced on the official image), and the host task stack high-water mark. The C3 libs and the NimBLE host code are the same as in the benched official image, which is the only reason to expect the same result.
+- The NimBLE host task stack high-water mark on this image (the 2026-12-04 probe ran on the official image only). The host code and its 4096-byte stack are the same.
 - `set_arduino_panic_handler` and the `btStart*` release-flag tracking need the `-Wl,--wrap=...` flags the official platform adds and pioarduino does not (read from the core's `esp32-hal-misc.c` and `esp32-hal-bt.c`, not run); nothing here calls them.
 
 ## History: official espressif32 9.0.0 (2026-12-03)

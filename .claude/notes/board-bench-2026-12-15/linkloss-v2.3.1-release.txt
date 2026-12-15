@@ -1,0 +1,13 @@
+[linkloss-v2.3.1-release] flash (0, ['', 'Hard resetting via RTS pin...'])
+[linkloss-v2.3.1-release] t=   0.0 s slot connected=0 state=1 
+[linkloss-v2.3.1-release] t=   7.0 s slot connected=1 state=2 GDX-ACC 0H4008J2
+[cue 15:44:32] Switch the Go Direct sensor OFF now
+button returned:OK, gave up:false
+[linkloss-v2.3.1-release] t=  29.4 s slot connected=0 state=0 
+[cue 15:44:57] Switch the Go Direct sensor back ON now
+button returned:OK, gave up:false
+[linkloss-v2.3.1-release] t=  51.7 s slot connected=1 state=2 GDX-ACC 0H4008J2
+[linkloss-v2.3.1-release] slot 0: {'connected': 1, 'state': 2, 'battery': 85, 'rssi': -45, 'period': 3, 'fields': 11, 'name': 'GDX-ACC 0H4008J2'}
+[linkloss-v2.3.1-release] connect -> connected: 6.97 s
+[linkloss-v2.3.1-release] values reports: 107 in 129.6 s; gap min/median/max 0.79/1.05/24.83 s; first/last field 0: -0.027 / 0.055
+[linkloss-v2.3.1-release] C3 log: 10 lines; notable:
