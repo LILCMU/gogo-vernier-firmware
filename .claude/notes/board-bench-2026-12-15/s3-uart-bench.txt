@@ -1,0 +1,94 @@
+   0.30 [0;33m[ 72780][W][framed-msgpack-receiver.h:121] processStep(): FramedMsgPackReceiver: desync — 79 length-prefix resets in 57685 ms (last len=17747)[0m
+   3.66 [0;33m[ 76141][W][framed-msgpack-receiver.h:87] processStep(): FramedMsgPackReceiver: line quiet mid-frame (state=1 len=49152), resyncing[0m
+   5.80 [0;33m[ 78274][W][framed-msgpack-receiver.h:87] processStep(): FramedMsgPackReceiver: line quiet mid-frame (state=1 len=0), resyncing[0m
+   8.53 [0;32m[ 81006][I][gogo-peripherals.cpp:1245] logImuFifo(): IMU-FIFO t=81007 passes=500 samples=4151 empty=0 lost=0 realigned=0 tapPasses=0 maxWords=27[0m
+  12.07 [0;32m[ 84547][I][gogo-vernier.cpp:525] _handleFrame(): Vernier proto v2, fw=2 v2.3.1, max_slots=3[0m
+  12.08 [0;32m[ 84557][I][gogo-vernier.cpp:51] poll(): Vernier peer session started: re-sending the boot sequence[0m
+  12.09 [0;32m[ 84569][I][gogo-firmware.cpp:2273] doExtSerialStuff(): Vernier ACK req=16 ok=1 msg=dev list[0m
+  12.11 [0;32m[ 84589][I][gogo-firmware.cpp:2273] doExtSerialStuff(): Vernier ACK req=19 ok=1 msg=rate set[0m
+  12.13 [0;32m[ 84609][I][gogo-firmware.cpp:2273] doExtSerialStuff(): Vernier ACK req=20 ok=1 msg=dev list[0m
+  18.53 [0;32m[ 91007][I][gogo-peripherals.cpp:1245] logImuFifo(): IMU-FIFO t=91007 passes=500 samples=4152 empty=0 lost=0 realigned=0 tapPasses=0 maxWords=27[0m
+  22.16 [0;32m[ 94637][I][gogo-firmware.cpp:2273] doExtSerialStuff(): Vernier ACK req=21 ok=1 msg=dev list[0m
+  25.58 [0;32m[ 98060][I][gogo-firmware.cpp:2273] doExtSerialStuff(): Vernier ACK req=22 ok=1 msg=queued[0m
+  28.53 [0;32m[101007][I][gogo-peripherals.cpp:1245] logImuFifo(): IMU-FIFO t=101007 passes=500 samples=4151 empty=0 lost=0 realigned=0 tapPasses=0 maxWords=27[0m
+  38.53 [0;32m[111007][I][gogo-peripherals.cpp:1245] logImuFifo(): IMU-FIFO t=111007 passes=500 samples=4151 empty=0 lost=0 realigned=0 tapPasses=0 maxWords=27[0m
+  48.53 [0;32m[121007][I][gogo-peripherals.cpp:1245] logImuFifo(): IMU-FIFO t=121007 passes=500 samples=4151 empty=0 lost=0 realigned=0 tapPasses=0 maxWords=27[0m
+  58.53 [0;32m[131006][I][gogo-peripherals.cpp:1245] logImuFifo(): IMU-FIFO t=131006 passes=500 samples=4151 empty=0 lost=0 realigned=0 tapPasses=0 maxWords=27[0m
+  68.53 [0;32m[141006][I][gogo-peripherals.cpp:1245] logImuFifo(): IMU-FIFO t=141006 passes=500 samples=4151 empty=0 lost=0 realigned=0 tapPasses=0 maxWords=27[0m
+  78.53 [0;32m[151007][I][gogo-peripherals.cpp:1245] logImuFifo(): IMU-FIFO t=151007 passes=500 samples=4152 empty=0 lost=0 realigned=0 tapPasses=0 maxWords=27[0m
+  88.53 [0;32m[161006][I][gogo-peripherals.cpp:1245] logImuFifo(): IMU-FIFO t=161007 passes=500 samples=4151 empty=0 lost=0 realigned=0 tapPasses=0 maxWords=27[0m
+  92.58 [0;31m[165056][E][Preferences.cpp:93] remove(): nvs_erase_key fail: vernierPick0 NOT_FOUND[0m
+  92.58 [0;31m[165064][E][Preferences.cpp:93] remove(): nvs_erase_key fail: vernierPrd0 NOT_FOUND[0m
+  92.64 [0;32m[165123][I][gogo-firmware.cpp:2273] doExtSerialStuff(): Vernier ACK req=23 ok=1 msg=forgotten[0m
+  92.66 [0;32m[165143][I][gogo-vernier.cpp:628] _handleFrame(): Vernier slot 0 reported disconnected by T_DEV_LIST[0m
+  95.47 [0;33m[167944][W][framed-msgpack-receiver.h:121] processStep(): FramedMsgPackReceiver: desync — 79 length-prefix resets in 95164 ms (last len=17747)[0m
+  98.53 [0;32m[171006][I][gogo-peripherals.cpp:1245] logImuFifo(): IMU-FIFO t=171006 passes=500 samples=4151 empty=0 lost=0 realigned=0 tapPasses=0 maxWords=27[0m
+  98.80 [0;33m[171281][W][framed-msgpack-receiver.h:87] processStep(): FramedMsgPackReceiver: line quiet mid-frame (state=1 len=32768), resyncing[0m
+ 100.93 [0;33m[173403][W][framed-msgpack-receiver.h:87] processStep(): FramedMsgPackReceiver: line quiet mid-frame (state=1 len=0), resyncing[0m
+ 102.69 [0;32m[175166][I][gogo-vernier.cpp:525] _handleFrame(): Vernier proto v2, fw=2 v2.3.1, max_slots=3[0m
+ 102.70 [0;32m[175176][I][gogo-vernier.cpp:51] poll(): Vernier peer session started: re-sending the boot sequence[0m
+ 102.71 [0;32m[175188][I][gogo-firmware.cpp:2273] doExtSerialStuff(): Vernier ACK req=24 ok=1 msg=dev list[0m
+ 102.74 [0;32m[175218][I][gogo-firmware.cpp:2273] doExtSerialStuff(): Vernier ACK req=28 ok=1 msg=dev list[0m
+ 108.53 [0;32m[181006][I][gogo-peripherals.cpp:1245] logImuFifo(): IMU-FIFO t=181007 passes=500 samples=4151 empty=0 lost=0 realigned=0 tapPasses=0 maxWords=27[0m
+ 112.79 [0;32m[185266][I][gogo-firmware.cpp:2273] doExtSerialStuff(): Vernier ACK req=29 ok=1 msg=dev list[0m
+ 118.53 [0;32m[191007][I][gogo-peripherals.cpp:1245] logImuFifo(): IMU-FIFO t=191007 passes=500 samples=4151 empty=0 lost=0 realigned=0 tapPasses=0 maxWords=27[0m
+ 120.71 [0;32m[193186][I][gogo-firmware.cpp:2273] doExtSerialStuff(): Vernier ACK req=30 ok=1 msg=queued[0m
+ 128.53 [0;32m[201006][I][gogo-peripherals.cpp:1245] logImuFifo(): IMU-FIFO t=201006 passes=500 samples=4151 empty=0 lost=0 realigned=0 tapPasses=0 maxWords=27[0m
+ 138.53 [0;32m[211007][I][gogo-peripherals.cpp:1245] logImuFifo(): IMU-FIFO t=211007 passes=500 samples=4152 empty=0 lost=0 realigned=0 tapPasses=0 maxWords=27[0m
+ 148.53 [0;32m[221007][I][gogo-peripherals.cpp:1245] logImuFifo(): IMU-FIFO t=221007 passes=500 samples=4151 empty=0 lost=0 realigned=0 tapPasses=0 maxWords=27[0m
+ 158.53 [0;32m[231006][I][gogo-peripherals.cpp:1245] logImuFifo(): IMU-FIFO t=231007 passes=500 samples=4151 empty=0 lost=0 realigned=0 tapPasses=0 maxWords=27[0m
+ 168.53 [0;32m[241007][I][gogo-peripherals.cpp:1245] logImuFifo(): IMU-FIFO t=241007 passes=500 samples=4151 empty=0 lost=0 realigned=0 tapPasses=0 maxWords=27[0m
+ 178.53 [0;32m[251006][I][gogo-peripherals.cpp:1245] logImuFifo(): IMU-FIFO t=251006 passes=500 samples=4151 empty=0 lost=0 realigned=0 tapPasses=0 maxWords=27[0m
+ 187.69 [0;31m[260170][E][Preferences.cpp:93] remove(): nvs_erase_key fail: vernierPick0 NOT_FOUND[0m
+ 187.70 [0;31m[260178][E][Preferences.cpp:93] remove(): nvs_erase_key fail: vernierPrd0 NOT_FOUND[0m
+ 187.77 [0;32m[260247][I][gogo-vernier.cpp:628] _handleFrame(): Vernier slot 0 reported disconnected by T_DEV_LIST[0m
+ 187.78 [0;32m[260258][I][gogo-firmware.cpp:2273] doExtSerialStuff(): Vernier ACK req=31 ok=1 msg=forgotten[0m
+ 188.53 [0;32m[261006][I][gogo-peripherals.cpp:1245] logImuFifo(): IMU-FIFO t=261006 passes=500 samples=4151 empty=0 lost=0 realigned=0 tapPasses=0 maxWords=27[0m
+ 197.41 [0;33m[269889][W][framed-msgpack-receiver.h:121] processStep(): FramedMsgPackReceiver: desync — 79 length-prefix resets in 101945 ms (last len=17747)[0m
+ 198.53 [0;32m[271006][I][gogo-peripherals.cpp:1245] logImuFifo(): IMU-FIFO t=271006 passes=500 samples=4151 empty=0 lost=0 realigned=0 tapPasses=0 maxWords=27[0m
+ 203.52 [0;33m[275999][W][framed-msgpack-receiver.h:87] processStep(): FramedMsgPackReceiver: line quiet mid-frame (state=1 len=0), resyncing[0m
+ 207.80 [0;32m[280284][I][gogo-vernier.cpp:525] _handleFrame(): Vernier proto v2, fw=2 v2.3.1, max_slots=3[0m
+ 207.82 [0;32m[280294][I][gogo-vernier.cpp:51] poll(): Vernier peer session started: re-sending the boot sequence[0m
+ 207.83 [0;32m[280306][I][gogo-firmware.cpp:2273] doExtSerialStuff(): Vernier ACK req=33 ok=1 msg=dev list[0m
+ 207.86 [0;32m[280336][I][gogo-firmware.cpp:2273] doExtSerialStuff(): Vernier ACK req=36 ok=1 msg=rate set[0m
+ 207.88 [0;32m[280356][I][gogo-firmware.cpp:2273] doExtSerialStuff(): Vernier ACK req=37 ok=1 msg=dev list[0m
+ 208.53 [0;32m[281007][I][gogo-peripherals.cpp:1245] logImuFifo(): IMU-FIFO t=281007 passes=500 samples=4152 empty=0 lost=0 realigned=0 tapPasses=0 maxWords=27[0m
+ 217.90 [0;32m[290383][I][gogo-firmware.cpp:2273] doExtSerialStuff(): Vernier ACK req=38 ok=1 msg=dev list[0m
+ 218.53 [0;32m[291007][I][gogo-peripherals.cpp:1245] logImuFifo(): IMU-FIFO t=291007 passes=500 samples=4151 empty=0 lost=0 realigned=0 tapPasses=0 maxWords=27[0m
+ 223.05 [0;32m[295526][I][gogo-firmware.cpp:2273] doExtSerialStuff(): Vernier ACK req=39 ok=1 msg=queued[0m
+ 228.54 [0;32m[301007][I][gogo-peripherals.cpp:1245] logImuFifo(): IMU-FIFO t=301007 passes=500 samples=4151 empty=0 lost=0 realigned=0 tapPasses=0 maxWords=27[0m
+ 228.54 [0;32m[301016][I][gogo-firmware.cpp:2340] tickScreenDim(): screen dim: dimmed[0m
+ 238.53 [0;32m[311007][I][gogo-peripherals.cpp:1245] logImuFifo(): IMU-FIFO t=311007 passes=500 samples=4151 empty=0 lost=0 realigned=0 tapPasses=0 maxWords=30[0m
+ 248.53 [0;32m[321006][I][gogo-peripherals.cpp:1245] logImuFifo(): IMU-FIFO t=321007 passes=500 samples=4151 empty=0 lost=0 realigned=0 tapPasses=0 maxWords=27[0m
+ 258.53 [0;32m[331006][I][gogo-peripherals.cpp:1245] logImuFifo(): IMU-FIFO t=331006 passes=500 samples=4151 empty=0 lost=0 realigned=0 tapPasses=0 maxWords=27[0m
+ 268.53 [0;32m[341006][I][gogo-peripherals.cpp:1245] logImuFifo(): IMU-FIFO t=341006 passes=500 samples=4151 empty=0 lost=0 realigned=0 tapPasses=0 maxWords=27[0m
+ 278.53 [0;32m[351006][I][gogo-peripherals.cpp:1245] logImuFifo(): IMU-FIFO t=351006 passes=500 samples=4151 empty=0 lost=0 realigned=0 tapPasses=0 maxWords=27[0m
+ 288.53 [0;32m[361007][I][gogo-peripherals.cpp:1245] logImuFifo(): IMU-FIFO t=361007 passes=500 samples=4151 empty=0 lost=0 realigned=0 tapPasses=0 maxWords=27[0m
+ 290.00 [0;31m[362478][E][Preferences.cpp:93] remove(): nvs_erase_key fail: vernierPick0 NOT_FOUND[0m
+ 290.01 [0;31m[362486][E][Preferences.cpp:93] remove(): nvs_erase_key fail: vernierPrd0 NOT_FOUND[0m
+ 290.08 [0;32m[362556][I][gogo-vernier.cpp:628] _handleFrame(): Vernier slot 0 reported disconnected by T_DEV_LIST[0m
+ 290.09 [0;32m[362566][I][gogo-firmware.cpp:2273] doExtSerialStuff(): Vernier ACK req=40 ok=1 msg=forgotten[0m
+ 298.53 [0;32m[371007][I][gogo-peripherals.cpp:1245] logImuFifo(): IMU-FIFO t=371007 passes=500 samples=4151 empty=0 lost=0 realigned=0 tapPasses=0 maxWords=27[0m
+ 300.11 [0;32m[372586][I][gogo-firmware.cpp:2273] doExtSerialStuff(): Vernier ACK req=41 ok=1 msg=dev list[0m
+ 307.29 [0;33m[379766][W][framed-msgpack-receiver.h:121] processStep(): FramedMsgPackReceiver: desync — 79 length-prefix resets in 109877 ms (last len=17747)[0m
+ 308.53 [0;32m[381007][I][gogo-peripherals.cpp:1245] logImuFifo(): IMU-FIFO t=381007 passes=500 samples=4151 empty=0 lost=0 realigned=0 tapPasses=0 maxWords=27[0m
+ 310.70 [0;33m[383176][W][framed-msgpack-receiver.h:87] processStep(): FramedMsgPackReceiver: line quiet mid-frame (state=1 len=49152), resyncing[0m
+ 312.84 [0;33m[385320][W][framed-msgpack-receiver.h:87] processStep(): FramedMsgPackReceiver: line quiet mid-frame (state=1 len=0), resyncing[0m
+ 318.53 [0;32m[391006][I][gogo-peripherals.cpp:1245] logImuFifo(): IMU-FIFO t=391006 passes=500 samples=4151 empty=0 lost=0 realigned=0 tapPasses=0 maxWords=27[0m
+ 320.13 [0;32m[392607][I][gogo-vernier.cpp:525] _handleFrame(): Vernier proto v2, fw=2 v2.3.1, max_slots=3[0m
+ 320.14 [0;32m[392618][I][gogo-vernier.cpp:51] poll(): Vernier peer session started: re-sending the boot sequence[0m
+ 320.15 [0;32m[392629][I][gogo-firmware.cpp:2273] doExtSerialStuff(): Vernier ACK req=43 ok=1 msg=dev list[0m
+ 320.18 [0;32m[392659][I][gogo-firmware.cpp:2273] doExtSerialStuff(): Vernier ACK req=47 ok=1 msg=dev list[0m
+ 328.53 [0;32m[401007][I][gogo-peripherals.cpp:1245] logImuFifo(): IMU-FIFO t=401007 passes=500 samples=4151 empty=0 lost=0 realigned=0 tapPasses=0 maxWords=27[0m
+ 330.23 [0;32m[402708][I][gogo-firmware.cpp:2273] doExtSerialStuff(): Vernier ACK req=48 ok=1 msg=dev list[0m
+ 332.63 [0;32m[405108][I][gogo-firmware.cpp:2273] doExtSerialStuff(): Vernier ACK req=49 ok=1 msg=queued[0m
+ 338.53 [0;32m[411006][I][gogo-peripherals.cpp:1245] logImuFifo(): IMU-FIFO t=411006 passes=500 samples=4151 empty=0 lost=0 realigned=0 tapPasses=0 maxWords=27[0m
+ 348.53 [0;32m[421006][I][gogo-peripherals.cpp:1245] logImuFifo(): IMU-FIFO t=421006 passes=500 samples=4151 empty=0 lost=0 realigned=0 tapPasses=0 maxWords=27[0m
+ 358.53 [0;32m[431007][I][gogo-peripherals.cpp:1245] logImuFifo(): IMU-FIFO t=431007 passes=500 samples=4151 empty=0 lost=0 realigned=0 tapPasses=0 maxWords=27[0m
+ 361.95 [0;32m[434429][I][gogo-vernier.cpp:628] _handleFrame(): Vernier slot 0 reported disconnected by T_DEV_LIST[0m
+ 368.53 [0;32m[441006][I][gogo-peripherals.cpp:1245] logImuFifo(): IMU-FIFO t=441007 passes=500 samples=4151 empty=0 lost=0 realigned=0 tapPasses=0 maxWords=27[0m
+ 371.98 [0;32m[444456][I][gogo-firmware.cpp:2273] doExtSerialStuff(): Vernier ACK req=50 ok=1 msg=dev list[0m
+ 378.53 [0;32m[451007][I][gogo-peripherals.cpp:1245] logImuFifo(): IMU-FIFO t=451007 passes=500 samples=4151 empty=0 lost=0 realigned=0 tapPasses=0 maxWords=27[0m
+ 382.01 [0;32m[454483][I][gogo-firmware.cpp:2273] doExtSerialStuff(): Vernier ACK req=51 ok=1 msg=dev list[0m
+ 388.53 [0;32m[461006][I][gogo-peripherals.cpp:1245] logImuFifo(): IMU-FIFO t=461006 passes=500 samples=4151 empty=0 lost=0 realigned=0 tapPasses=0 maxWords=27[0m
+ 398.53 [0;32m[471006][I][gogo-peripherals.cpp:1245] logImuFifo(): IMU-FIFO t=471006 passes=500 samples=4151 empty=0 lost=0 realigned=0 tapPasses=0 maxWords=27[0m

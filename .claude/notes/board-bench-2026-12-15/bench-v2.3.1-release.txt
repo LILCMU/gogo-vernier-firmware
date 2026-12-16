@@ -1,0 +1,7 @@
+[v2.3.1-official-release] flash (0, ['', 'Hard resetting via RTS pin...'])
+[v2.3.1-official-release] t=   0.0 s slot connected=0 state=1 
+[v2.3.1-official-release] t=   7.0 s slot connected=1 state=2 GDX-ACC 0H4008J2
+[v2.3.1-official-release] slot 0: {'connected': 1, 'state': 2, 'battery': 85, 'rssi': -47, 'period': 3, 'fields': 11, 'name': 'GDX-ACC 0H4008J2'}
+[v2.3.1-official-release] connect -> connected: 7.0 s
+[v2.3.1-official-release] values reports: 60 in 59.0 s; gap min/median/max 0.80/1.05/1.08 s; first/last field 0: 0.059 / 0.107
+[v2.3.1-official-release] C3 log: 10 lines; notable:

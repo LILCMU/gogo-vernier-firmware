@@ -1,6 +1,6 @@
 """Vernier co-MCU bench: flash the C3, connect slot 0 from the GoGo, stream STREAM_S seconds (default 60).
 
-usage: [C3_PORT=…] [GOGO_SN=…] [STREAM_S=…] python3 vernier-bench.py <label> <factory.bin> [--no-log]
+usage: [C3_PORT=…] [GOGO_SN=…] [STREAM_S=…] [ESPTOOL=…] python3 vernier-bench.py <label> <factory.bin> [--no-log]
 Defaults: board B (HID D83BDA4475E8) with its C3 on /dev/cu.usbmodem1401. Slot state changes print live.
 """
 import os, struct, subprocess, sys, threading, time
@@ -8,7 +8,7 @@ import os, struct, subprocess, sys, threading, time
 import hid
 import serial
 
-ESPTOOL = os.path.expanduser("~/.platformio/packages/tool-esptool/esptool")
+ESPTOOL = os.path.expanduser(os.environ.get("ESPTOOL", "~/.platformio-pioarduino/penv/bin/esptool"))
 C3_PORT = os.environ.get("C3_PORT", "/dev/cu.usbmodem1401")
 GOGO_SN = os.environ.get("GOGO_SN", "D83BDA4475E8")
 VID, PID, RAWHID = 0x0461, 0x0020, 0xFF00
